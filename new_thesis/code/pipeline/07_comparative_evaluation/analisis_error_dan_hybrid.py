@@ -288,7 +288,7 @@ def main():
              ("Setelah buang label noise", dd / "feedback_2015_2025_clean.csv"),
              ("Benchmark (uji)", bpath),
              ("Train pool (latih S1)", dd / "train_pool.csv"),
-             ("Dev set hybrid", dd / "dev_set_50.csv")]
+             ("Dev set hybrid", dd / "dev_set.csv")]
     D.append("| Tahap | Total | " + " | ".join(ORDER) + " |\n|---|---|" + "---|" * len(ORDER))
     for name, p in files:
         c = cnt(p) if p and Path(p).exists() else None

@@ -47,7 +47,7 @@ evaluation_vps.log
 # EXPLICITLY KEEP: Official Golden Benchmark & RAG Chunks
 !**/test_golden_benchmark_500.csv
 !**/test_golden_benchmark_1000.csv
-!**/dev_set_50.csv
+!**/dev_set.csv
 !**/handbook_chunks.json
 
 # Large Zip Bundles (Deploy archives)

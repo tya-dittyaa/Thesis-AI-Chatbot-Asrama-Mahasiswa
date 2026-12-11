@@ -49,8 +49,8 @@ from compare_results import DEPARTMENTS, sweep_hybrid_thresholds
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", type=str, default="gemini-3.1-flash-lite")
-    parser.add_argument("--per-dept", type=int, default=10)
+    parser.add_argument("--model", type=str, default="clario/gemini-3.7-flash")
+    parser.add_argument("--per-dept", type=int, default=20)
     parser.add_argument("--seed", type=int, default=123)
     args = parser.parse_args()
 
@@ -77,10 +77,11 @@ def main():
     train_df = train_df[train_df["CleanedComplaint"].notna() & (train_df["CleanedComplaint"].astype(str).str.strip().str.len() >= 15)]
 
     dev_parts = [train_df[train_df["HandledDepartmentName"] == d].sample(n=args.per_dept, random_state=args.seed) for d in DEPARTMENTS]
-    dev_df = pd.concat(dev_parts, ignore_index=True)
-    _dev_fixed = PIPELINE_DIR / "02_data_splitting" / "data" / "dev_set_50.csv"
-    if _dev_fixed.exists():  # dev set dibekukan oleh extend_benchmark_200.py
-        dev_df = pd.read_csv(_dev_fixed)
+    dev_fixed = PIPELINE_DIR / "02_data_splitting" / "data" / "dev_set.csv"
+    if dev_fixed.exists():
+        dev_df = pd.read_csv(dev_fixed)
+    else:
+        dev_df = pd.concat(dev_parts, ignore_index=True)
     assert set(dev_df["FeedbackHeaderID"].astype(str)).isdisjoint(bench_ids), "Dev set overlaps benchmark!"
 
     prompts_dir = PIPELINE_DIR / "04_agent_schemas_and_prompts" / "prompts"
@@ -162,7 +163,7 @@ def main():
         "timestamp": datetime.now().isoformat(),
         "model": args.model,
         "dev_n": len(dev_df),
-        "per_dept": args.per_dept,
+        "per_dept": len(dev_df) // len(DEPARTMENTS),
         "seed": args.seed,
         "dev_s2_accuracy": round(float(df_dev_s2["IsCorrect"].mean() * 100), 2),
         "dev_s4_accuracy": round(float(df_dev_s4["IsCorrect"].mean() * 100), 2),
