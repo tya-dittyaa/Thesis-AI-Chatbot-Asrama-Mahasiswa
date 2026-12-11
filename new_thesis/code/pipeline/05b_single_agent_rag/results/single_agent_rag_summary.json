@@ -1,38 +1,38 @@
 {
-  "timestamp": "2026-12-10T15:51:25.423880",
+  "timestamp": "2026-12-11T05:44:57.195548",
   "scenario": "Skenario 3: Single-Agent LLM + RAG Handbook (Ablation Control)",
   "model_used": "clario/gemini-3.7-flash",
-  "total_evaluated": 500,
-  "overall_accuracy_percent": 74.2,
-  "json_validity_rate_percent": 100.0,
-  "average_latency_seconds": 8.591,
-  "total_tokens_consumed": 1012614,
-  "average_tokens_per_ticket": 2025.2,
+  "total_evaluated": 1000,
+  "overall_accuracy_percent": 73.9,
+  "json_validity_rate_percent": 99.9,
+  "average_latency_seconds": 22.984,
+  "total_tokens_consumed": 2599040,
+  "average_tokens_per_ticket": 2599.0,
   "per_department_metrics": {
     "Estate Department": {
-      "total_tickets": 100,
-      "correct_predictions": 91,
-      "accuracy_percent": 91.0
+      "total_tickets": 200,
+      "correct_predictions": 186,
+      "accuracy_percent": 93.0
     },
     "Operations": {
-      "total_tickets": 100,
-      "correct_predictions": 83,
-      "accuracy_percent": 83.0
+      "total_tickets": 200,
+      "correct_predictions": 145,
+      "accuracy_percent": 72.5
     },
     "Finance": {
-      "total_tickets": 100,
-      "correct_predictions": 58,
-      "accuracy_percent": 58.0
+      "total_tickets": 200,
+      "correct_predictions": 129,
+      "accuracy_percent": 64.5
     },
     "Marketing": {
-      "total_tickets": 100,
-      "correct_predictions": 69,
-      "accuracy_percent": 69.0
+      "total_tickets": 200,
+      "correct_predictions": 130,
+      "accuracy_percent": 65.0
     },
     "Student Support Office": {
-      "total_tickets": 100,
-      "correct_predictions": 70,
-      "accuracy_percent": 70.0
+      "total_tickets": 200,
+      "correct_predictions": 149,
+      "accuracy_percent": 74.5
     }
   }
 }

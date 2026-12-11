@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-10T16:26:04.231091",
+  "timestamp": "2026-12-11T08:36:36.519320",
   "evaluator": "Automated LLM-as-a-Judge (clario/gemini-3.7-flash)",
   "n": 50,
-  "entity_accuracy_pct": 98.0,
+  "entity_accuracy_pct": 96.0,
   "urgency_appropriateness_pct": 100.0,
-  "reply_empathy_mean_1to5": 4.7,
+  "reply_empathy_mean_1to5": 4.78,
   "no_hallucination_pct": 100.0
 }

@@ -8,8 +8,8 @@ Penelitian ini dirancang menggunakan pendekatan eksperimental komputasi empiris 
                                │
                                ▼
 [ TAHAP 2: STERILISASI LABEL NOISE & PEMBAGIAN BENCHMARK SEIMBANG ]
-  ├── Train Pool (N = 29.164 tiket) ───────────────┐
-  └── Golden Benchmark (N = 500 tiket steril) ────┼───────────────────────────┐
+  ├── Train Pool (N = 28.664 tiket) ───────────────┐
+  └── Golden Benchmark (N = 1.000 tiket steril) ──┼───────────────────────────┐
                                │                  │                           │
                                ▼                  ▼                           │
 [ TAHAP 3: KONSTRUKSI KNOWLEDGE BASE REGULASI ]   │                           │
@@ -53,27 +53,21 @@ Hasil pembersihan menghasilkan dataset steril yang menjadi dasar pembentukan ben
 
 ---
 
-## 3.3. Desain Pembagian Data & Golden Benchmark 500 (Tahap 2b)
+## 3.3. Desain Pembagian Data & Golden Benchmark 1.000 (Tahap 2b)
 
-### 3.3.1. Justifikasi Ukuran Sampel (Cochran's Sampling Formula)
-Pengujian inferensi pada arsitektur LLM berskala besar dibatasi pada sampel representatif untuk menjaga kelayakan komputasi tanpa mengurangi kekuatan inferensi statistik. Berdasarkan rumus statistika inferensial Cochran untuk populasi terbatas ($N = 30.314$), tingkat kepercayaan 95% ($Z = 1.96$), dan *Margin of Error* $e = \pm 4.38\%$:
-
-$$n = \frac{n_0}{1 + \frac{n_0 - 1}{N}} \quad \text{di mana} \quad n_0 = \frac{Z^2 \cdot p \cdot (1-p)}{e^2} \approx 500 \text{ sampel}$$
-
-Dengan demikian, ukuran sampel $N=500$ memenuhi syarat representasi statistik formal.
+### 3.3.1. Justifikasi Ukuran Sampel (Cochran & Margin of Error per Departemen)
+Berdasarkan rumus Cochran untuk populasi terbatas ($N = 30.314$, kepercayaan 95%, $Z = 1.96$), ukuran $n \approx 500$ telah memadai untuk akurasi keseluruhan, namun masih menyisakan *margin of error* sekitar $\pm 8.5\%$ pada level per departemen ($n_k = 100$). Oleh karena itu, benchmark diperluas menjadi **$N = 1.000$ tiket berimbang ($n_k = 200$ per departemen)** sehingga *margin of error* keseluruhan turun ke $\pm 3.05\%$ dan per departemen turun ke $\pm 6.0\%$, sambil mempertahankan sisa data latih memadai pada kelas minoritas *Student Support Office* (247 tiket di `train_pool.csv`).
 
 ### 3.3.2. Pengambilan Sampel Berimbang (Stratified Random Sampling)
-Populasi asli memiliki ketimpangan kelas (*class imbalance*) ekstrem, di mana *Estate Department* mendominasi >50% populasi, sedangkan *Student Support Office* hanya mencakup ~1.5%. Jika dievaluasi pada data timpang, akurasi model akan terdistorsi oleh kelas mayoritas.
+Populasi asli memiliki ketimpangan kelas (*class imbalance*) ekstrem, di mana *Estate Department* mendominasi >50% populasi, sedangkan *Student Support Office* hanya mencakup ~1.5%. Tahap 2b menerapkan **Stratified Random Sampling** secara bertahap (500 tiket `v500` dengan `seed = 42` + 500 tiket `added_2026-12` dengan `seed = 2026`, terisolasi ketat dari *dev set*) untuk mengambil tepat **200 tiket per strata departemen**:
+* 200 Tiket Estate Department (`ED`)
+* 200 Tiket Operations (`OP`)
+* 200 Tiket Finance (`FN`)
+* 200 Tiket Marketing (`MR`)
+* 200 Tiket Student Support Office (`SO`)
 
-Oleh karena itu, Tahap 2b menerapkan **Stratified Random Sampling** dengan mengunci generator acak `random_state = 42` untuk mengambil tepat **100 tiket per strata departemen**:
-* 100 Tiket Estate Department (`ED`)
-* 100 Tiket Operations (`OP`)
-* 100 Tiket Finance (`FN`)
-* 100 Tiket Marketing (`MR`)
-* 100 Tiket Student Support Office (`SO`)
-
-Total: **500 Tiket Golden Benchmark Seimbang** (`test_golden_benchmark_500.csv`).  
-Dataset ini diisolasi ketat sebagai *Held-Out Unseen Test Set* (tidak pernah dilihat selama perancangan prompt). Sisa **29.164 tiket steril** (setelah eksklusi 650 tiket anomali label dari 30.314 tiket awal) dialokasikan ke `train_pool.csv` sebagai korpus pelatihan model klasik.
+Total: **1.000 Tiket Golden Benchmark Seimbang** (`test_golden_benchmark_1000.csv`).  
+Dataset ini diisolasi ketat sebagai *Held-Out Unseen Test Set*. Sisa **28.664 tiket steril** (setelah eksklusi 650 tiket anomali label dari 30.314 tiket awal) dialokasikan ke `train_pool.csv` sebagai korpus pelatihan model klasik S1, serta **100 tiket berimbang** (`dev_set.csv`, 20/departemen, 0% irisan dengan benchmark 1.000) dialokasikan khusus untuk kalibrasi gerbang Hybrid.
 
 ---
 
@@ -167,7 +161,7 @@ Untuk setiap kelas departemen $k \in \{\text{ED}, \text{OP}, \text{FN}, \text{MR
 1. **Validitas Skema JSON / Native Tool Call:** Rasio payload yang lolos validasi skema tanpa galat sintaksis.
 2. **Rata-rata Latensi per Tiket:** Waktu respon sistem dalam satuan detik (pada arsitektur Hybrid, tiket yang dieskalasi dihitung sebagai penjumlahan latensi Tier-1 dan Tier-2).
 3. **Konsumsi Token Rata-rata:** Total token masukan dan keluaran per tiket (pada arsitektur Hybrid, tiket yang dieskalasi dihitung sebagai penjumlahan token Tier-1 dan Tier-2).
-4. **Kalibrasi Skor Keyakinan (*Confidence Calibration*) & Pemilihan Threshold Hybrid pada *Dev Set* Terpisah:** Membandingkan rata-rata `ConfidenceScore` pada prediksi benar vs salah ($\Delta$) serta mengkalibrasi mode gerbang dan ambang batas eskalasi $\theta \in [0.70, 1.00]$ pada ***validation/dev set* terpisah ($N = 50$ tiket berimbang dari `train_pool.csv`, `seed = 123`)** yang sepenuhnya terisolasi dari *Golden Benchmark* $N=500$, guna mencegah bias *test-set tuning*.
+4. **Kalibrasi Skor Keyakinan (*Confidence Calibration*) & Pemilihan Threshold Hybrid pada *Dev Set* Terpisah:** Membandingkan rata-rata `ConfidenceScore` pada prediksi benar vs salah ($\Delta$) serta mengkalibrasi mode gerbang dan ambang batas eskalasi $\theta \in [0.70, 1.00]$ pada ***validation/dev set* terpisah (`dev_set.csv`, $N = 100$ tiket berimbang 20/departemen dari `train_pool.csv`)** yang sepenuhnya terisolasi dari *Golden Benchmark* $N=1.000$, guna mencegah bias *test-set tuning*.
 
 ### 3.8.3. Analisis Propagasi Kesalahan (*Error Cascade Analysis*) & Evaluasi Agen 3
 Khusus pada arsitektur Skenario 4 (MAS), setiap tiket yang salah diklasifikasikan dibandingkan secara berpasangan terhadap Skenario 2 dan Skenario 3 untuk mengisolasi sumber galat ke dalam tiga kategori:

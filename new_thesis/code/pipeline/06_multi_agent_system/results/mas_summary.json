@@ -1,42 +1,42 @@
 {
-  "timestamp": "2026-12-10T16:14:50.745049",
+  "timestamp": "2026-12-11T08:21:07.255076",
   "architecture": "Multi-Agent System (3-Agent Pipeline with Native Function Calling & RAG)",
   "model_used": "clario/gemini-3.7-flash",
-  "total_evaluated": 500,
+  "total_evaluated": 1000,
   "overall_accuracy_percent": 75.0,
   "function_call_success_rate": 100.0,
-  "average_latency_seconds": 26.725,
-  "average_tokens_per_ticket": 4763.0,
+  "average_latency_seconds": 93.403,
+  "average_tokens_per_ticket": 5687.6,
   "reroute_analysis": {
-    "total_rerouted_tickets": 1,
+    "total_rerouted_tickets": 2,
     "reroute_accuracy_percent": 0.0,
     "reroute_successfully_corrected": 0
   },
   "per_department_metrics": {
     "Estate Department": {
-      "total_tickets": 100,
-      "correct_predictions": 93,
-      "accuracy_percent": 93.0
+      "total_tickets": 200,
+      "correct_predictions": 183,
+      "accuracy_percent": 91.5
     },
     "Operations": {
-      "total_tickets": 100,
-      "correct_predictions": 80,
-      "accuracy_percent": 80.0
+      "total_tickets": 200,
+      "correct_predictions": 149,
+      "accuracy_percent": 74.5
     },
     "Finance": {
-      "total_tickets": 100,
-      "correct_predictions": 59,
-      "accuracy_percent": 59.0
+      "total_tickets": 200,
+      "correct_predictions": 128,
+      "accuracy_percent": 64.0
     },
     "Marketing": {
-      "total_tickets": 100,
-      "correct_predictions": 70,
-      "accuracy_percent": 70.0
+      "total_tickets": 200,
+      "correct_predictions": 136,
+      "accuracy_percent": 68.0
     },
     "Student Support Office": {
-      "total_tickets": 100,
-      "correct_predictions": 73,
-      "accuracy_percent": 73.0
+      "total_tickets": 200,
+      "correct_predictions": 154,
+      "accuracy_percent": 77.0
     }
   }
 }

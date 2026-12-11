@@ -1,14 +1,14 @@
 Metrik Evaluasi,Skenario 1 (Classical ML),Skenario 2 (Single-Agent),Skenario 3 (Single+RAG),Skenario 4 (Chained MAS)
-Total Tiket Evaluasi (N),500,500,500,500
-Akurasi Keseluruhan (%),76.0% (380/500),75.0% (375/500),74.2% (371/500),75.0% (375/500)
-Macro-Precision (%),77.57%,76.66%,75.64%,75.92%
-Macro-Recall (%),76.0%,75.0%,74.2%,75.0%
-Macro-F1 Score (%),75.9%,74.84%,74.0%,74.76%
-Akurasi Estate Department (ED),91.0%,92.0%,91.0%,93.0%
-Akurasi Operations (OP),86.0%,84.0%,83.0%,80.0%
-Akurasi Finance (FN),72.0%,59.0%,58.0%,59.0%
-Akurasi Marketing (MR),63.0%,70.0%,69.0%,70.0%
-Akurasi Student Support Office (SO),68.0%,70.0%,70.0%,73.0%
-Validitas Skema JSON/Function Call (%),N/A,100.0%,100.0%,100.0%
-Rata-rata Latensi per Tiket (detik),0.0017 s,12.106 s,8.591 s,26.725 s
-Rata-rata Konsumsi Token per Tiket,0 token,1710.7 token,2025.2 token,4763.0 token
+Total Tiket Evaluasi (N),1000,1000,1000,1000
+Akurasi Keseluruhan (%),75.6% (756/1000),74.7% (747/1000),73.9% (739/1000),75.0% (750/1000)
+Macro-Precision (%),77.69%,74.69%,73.95%,74.92%
+Macro-Recall (%),75.6%,74.7%,73.9%,75.0%
+Macro-F1 Score (%),75.35%,74.53%,73.77%,74.84%
+Akurasi Estate Department (ED),91.5%,93.0%,93.0%,91.5%
+Akurasi Operations (OP),87.5%,73.0%,72.5%,74.5%
+Akurasi Finance (FN),77.0%,65.5%,64.5%,64.0%
+Akurasi Marketing (MR),60.5%,66.5%,65.0%,68.0%
+Akurasi Student Support Office (SO),61.5%,75.5%,74.5%,77.0%
+Validitas Skema JSON/Function Call (%),N/A,100.0%,99.9%,100.0%
+Rata-rata Latensi per Tiket (detik),0.0015 s,12.664 s,22.984 s,93.403 s
+Rata-rata Konsumsi Token per Tiket,0 token,2291.2 token,2599.0 token,5687.6 token

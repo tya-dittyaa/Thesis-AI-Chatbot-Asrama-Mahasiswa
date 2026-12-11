@@ -1,40 +1,40 @@
 {
-  "timestamp": "2026-12-10T15:32:47.002341",
+  "timestamp": "2026-12-11T04:44:51.548855",
   "scenario": "Skenario 1: Classical Supervised ML (TF-IDF + Logistic Regression)",
   "model_used": "TfidfVectorizer(ngram 1-2, 10k) + LogisticRegression(balanced)",
-  "train_samples": 29164,
-  "total_evaluated": 500,
-  "overall_accuracy_percent": 76.0,
-  "macro_precision_percent": 77.57,
-  "macro_recall_percent": 76.0,
-  "macro_f1_percent": 75.9,
-  "average_latency_seconds": 0.00171,
+  "train_samples": 28664,
+  "total_evaluated": 1000,
+  "overall_accuracy_percent": 75.6,
+  "macro_precision_percent": 77.69,
+  "macro_recall_percent": 75.6,
+  "macro_f1_percent": 75.35,
+  "average_latency_seconds": 0.00148,
   "average_tokens_per_ticket": 0.0,
   "per_department_metrics": {
     "Estate Department": {
-      "total_tickets": 100,
-      "correct_predictions": 91,
-      "accuracy_percent": 91.0
+      "total_tickets": 200,
+      "correct_predictions": 183,
+      "accuracy_percent": 91.5
     },
     "Operations": {
-      "total_tickets": 100,
-      "correct_predictions": 86,
-      "accuracy_percent": 86.0
+      "total_tickets": 200,
+      "correct_predictions": 175,
+      "accuracy_percent": 87.5
     },
     "Finance": {
-      "total_tickets": 100,
-      "correct_predictions": 72,
-      "accuracy_percent": 72.0
+      "total_tickets": 200,
+      "correct_predictions": 154,
+      "accuracy_percent": 77.0
     },
     "Marketing": {
-      "total_tickets": 100,
-      "correct_predictions": 63,
-      "accuracy_percent": 63.0
+      "total_tickets": 200,
+      "correct_predictions": 121,
+      "accuracy_percent": 60.5
     },
     "Student Support Office": {
-      "total_tickets": 100,
-      "correct_predictions": 68,
-      "accuracy_percent": 68.0
+      "total_tickets": 200,
+      "correct_predictions": 123,
+      "accuracy_percent": 61.5
     }
   }
 }
