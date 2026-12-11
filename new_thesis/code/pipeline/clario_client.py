@@ -73,14 +73,15 @@ def call_clario_completion(
 
     t0 = time.time()
     response = None
-    for attempt in range(max_retries):
+    for attempt in range(max(max_retries, 8)):
         try:
             response = client.chat.completions.create(**params)
+            if not getattr(response, "choices", None):
+                raise RuntimeError(f"Empty choices from ClarioHub (attempt {attempt + 1})")
             break
         except Exception as e:
-            if attempt < max_retries - 1:
-                wait = 2 * (attempt + 1)
-                time.sleep(wait)
+            if attempt < max(max_retries, 8) - 1:
+                time.sleep(min(3 * (attempt + 1), 20))
             else:
                 raise e
 
@@ -122,4 +123,6 @@ def call_clario_completion(
                 except Exception:
                     pass
 
+    if not isinstance(parsed_json, dict):
+        parsed_json = {}
     return parsed_json, raw_text, latency, p_tokens, c_tokens

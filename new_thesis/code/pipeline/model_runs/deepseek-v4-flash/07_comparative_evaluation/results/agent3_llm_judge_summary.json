@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-11T01:39:07.486071",
+  "evaluator": "Automated LLM-as-a-Judge (clario/deepseek-v4-flash)",
+  "n": 50,
+  "entity_accuracy_pct": 94.0,
+  "urgency_appropriateness_pct": 100.0,
+  "reply_empathy_mean_1to5": 4.82,
+  "no_hallucination_pct": 88.0
+}

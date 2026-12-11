@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-10T23:57:21.186675",
+  "scenario": "Skenario 3: Single-Agent LLM + RAG Handbook (Ablation Control)",
+  "model_used": "clario/deepseek-v4-flash",
+  "total_evaluated": 500,
+  "overall_accuracy_percent": 74.6,
+  "json_validity_rate_percent": 100.0,
+  "average_latency_seconds": 15.037,
+  "total_tokens_consumed": 1138593,
+  "average_tokens_per_ticket": 2277.2,
+  "per_department_metrics": {
+    "Estate Department": {
+      "total_tickets": 100,
+      "correct_predictions": 93,
+      "accuracy_percent": 93.0
+    },
+    "Operations": {
+      "total_tickets": 100,
+      "correct_predictions": 79,
+      "accuracy_percent": 79.0
+    },
+    "Finance": {
+      "total_tickets": 100,
+      "correct_predictions": 63,
+      "accuracy_percent": 63.0
+    },
+    "Marketing": {
+      "total_tickets": 100,
+      "correct_predictions": 66,
+      "accuracy_percent": 66.0
+    },
+    "Student Support Office": {
+      "total_tickets": 100,
+      "correct_predictions": 72,
+      "accuracy_percent": 72.0
+    }
+  }
+}

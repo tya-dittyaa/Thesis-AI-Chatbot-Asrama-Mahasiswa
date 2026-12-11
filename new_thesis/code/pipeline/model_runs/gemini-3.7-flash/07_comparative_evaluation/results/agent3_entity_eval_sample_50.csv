@@ -1,0 +1,641 @@
+﻿FeedbackHeaderID,HandledDepartmentName,CleanedComplaint,PredictedDepartmentName,PredictedCategory,UrgencyLevel,FacilityItem,ConfidenceScore,IsCorrect,RoutingReason,OfficialStaffReply,Rater1_EntityCorrect_01,Rater1_UrgencyOk_01,Rater1_ReplyEmpathy_1to5,Rater1_NoHallucination_01,Rater2_EntityCorrect_01,Rater2_UrgencyOk_01,Rater2_ReplyEmpathy_1to5,Rater2_NoHallucination_01,ReviewerNotes
+C07156FF-D796-4D2D-AA96-5DACB89325E6,Estate Department,ac kmr [KAMAR_ANONIM] bsa d cek?,Estate Department,AC Service,Medium,AC,0.95,1,"Penghuni meminta pengecekan AC di kamarnya. Kerusakan/pemeliharaan fisik AC merupakan tanggung jawab Estate Department dengan sub-kategori resmi 'AC Service'. Pesan singkat tanpa indikasi AC mati total atau bahaya, sehingga urgensi dinilai Medium (permintaan pengecekan rutin).","Dear Penghuni Binus Square,
+
+Terima kasih atas informasinya mengenai kondisi AC di kamar Anda. Kami telah menerima laporan Anda dan telah meneruskannya kepada Estate Department untuk ditindaklanjuti.
+
+Tim Estate Department akan melakukan pengecekan AC di kamar Anda sesuai dengan jadwal kunjungan teknisi. Mohon kiranya Anda dapat memastikan ada orang di kamar saat teknisi datang untuk melakukan pemeriksaan, agar proses pengecekan dapat berjalan lancar.
+
+Kami akan menginformasikan kembali kepada Anda mengenai jadwal pengecekan lebih lanjut. Apabila ada hal lain yang ingin disampaikan, jangan ragu untuk menghubungi Front Desk kami.
+
+Terima kasih atas perhatian dan kerja samanya.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+783A5482-BF02-440B-A1DC-B8BF00FEDFB8,Estate Department,ac saya bocor tolong di service makasi,Estate Department,AC Service,High,AC,0.95,1,Penghuni melaporkan AC bocor (air menetes) dan meminta perbaikan/service. Kerusakan fisik unit AC merupakan tanggung jawab Estate Department dengan sub-kategori resmi 'AC Service'. Kebocoran AC berpotensi menimbulkan kerusakan/berbahaya sehingga urgensi ditetapkan High.,"Dear Penghuni,
+
+Terima kasih atas informasi yang telah Anda sampaikan. Kami mengonfirmasi bahwa laporan mengenai AC bocor di kamar tidur telah kami terima dan teruskan kepada Estate Department untuk ditindaklanjuti.
+
+Tim Estate Department akan melakukan pengecekan dan penjadwalan perbaikan/service AC sesuai tingkat urgensi laporan. Mohon pastikan Anda atau penghuni lain berada di kamar saat teknisi datang, serta berikan akses kepada petugas untuk melakukan pemeriksaan. Demi keamanan, mohon hindari menyentuh bagian AC atau area sekitar yang terkena tetesan air hingga petugas melakukan pengecekan.
+
+Kami akan menginformasikan kembali apabila terdapat pembaruan terkait tindak lanjut perbaikan. Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+C77B4AE8-0B53-4B34-AF6B-415698F5738F,Estate Department,"Selamat pagi, apakah pesan saya yang sebelumnya masuk? Terima kasih.",Operations,Mail and Package,Low,Pesan/Komunikasi Front Office,0.55,0,"Pesan tidak berisi keluhan fasilitas, melainkan pertanyaan administratif mengenai status pesan sebelumnya yang dikirim penghuni. Pertanyaan semacam ini merupakan ranah layanan Front Office/resepsionis yang berada di bawah Operations (OP). Kategori dipetakan ke 'Mail and Package' sebagai sub-kategori terdekat untuk penelusuran pesan/korespondensi masuk. Karena isi pesan sangat singkat dan ambigu (tidak menyebutkan topik pesan sebelumnya), confidence score berada di tingkat cukup yakin.","Dear Penghuni Binus Square,
+
+Selamat pagi dan terima kasih atas pesan yang Anda sampaikan. Kami mengonfirmasi bahwa pesan Anda telah kami terima dengan baik dan telah diteruskan kepada departemen Operations (Front Office) untuk ditindaklanjuti.
+
+Sehubungan dengan pertanyaan Anda mengenai status pesan sebelumnya, tim Front Office akan segera melakukan penelusuran terkait korespondensi yang Anda maksud. Apabila diperlukan, tim kami akan menghubungi Anda kembali untuk meminta informasi tambahan atau klarifikasi guna memastikan pesan tersebut dapat kami proses dengan tepat.
+
+Untuk mempercepat proses penelusuran, Anda juga dipersilakan untuk menyampaikan kembali detail singkat mengenai topik atau perihal pesan sebelumnya, serta menghubungi Front Desk Binus Square secara langsung dengan membawa kartu identitas penghuni apabila diperlukan.
+
+Kami mohon maaf atas ketidaknyamanan yang mungkin timbul dan menghargai kesabaran Anda. Tim kami akan berupaya memberikan pelayanan terbaik.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+E8A2758F-AFD4-4A26-A188-E57AC59B035F,Estate Department,Selamat sore pak/bu. Seiring dengan banyaknya peminat yang menggunakan lapangan basket saya meminta untuk perbaikan lapangan(ring). Terimakasih banyak,Estate Department,Building Facilities,Medium,Ring Lapangan Basket,0.92,1,"Penghuni meminta perbaikan ring lapangan basket. Fasilitas olahraga/gedung (lapangan basket) merupakan tanggung jawab pemeliharaan fisik oleh Estate Department dengan sub-kategori Building Facilities. Tidak ada indikasi bahaya mendesak, sehingga urgensi Medium (perbaikan perabot/fasilitas non-darurat).","Dear Penghuni Binus Square,
+
+Selamat sore. Terima kasih atas informasi dan perhatian Anda terhadap fasilitas bersama, khususnya ring lapangan basket. Kami sangat menghargai masukan yang Anda sampaikan.
+
+Laporan Anda telah kami terima dan teruskan kepada Estate Department (ED) sebagai departemen yang bertanggung jawab atas pemeliharaan fasilitas gedung dan area olahraga. Tim ED akan melakukan pemeriksaan kondisi ring lapangan basket untuk menentukan langkah perbaikan yang diperlukan.
+
+Sebagai panduan awal, mohon untuk sementara tidak menggunakan ring lapangan basket tersebut sampai proses pemeriksaan dan perbaikan selesai dilakukan demi keselamatan bersama. Kami akan menginformasikan perkembangan tindak lanjutnya melalui kanal resmi Binus Square.
+
+Apabila Anda memiliki pertanyaan lebih lanjut, silakan menghubungi Front Desk Binus Square. Terima kasih atas kesabaran dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+4EF891CE-7E46-4AF0-9AB7-0AD91C3751A4,Estate Department,"lampu saya kadang tidak bisa hidup, tolong di ganti. makasi",Estate Department,Room Maintenance,Medium,Lampu,0.95,1,"Keluhan menyangkut kerusakan fisik kelistrikan berupa lampu kamar yang kadang tidak menyala dan meminta penggantian. Sesuai pemetaan, perbaikan lampu/instalasi listrik fisik kamar ditangani Estate Department dengan sub-kategori Room Maintenance. Tidak ada indikasi bahaya korsleting atau kebakaran sehingga urgensi Medium (gangguan non-darurat, sebagian masih berfungsi).","Dear Penghuni Binus Square,
+
+Terima kasih atas informasi yang telah Anda sampaikan terkait kendala lampu di kamar tidur Anda yang kadang tidak dapat menyala. Kami memahami bahwa hal ini tentunya dapat mengganggu kenyamanan Anda, dan kami mohon maaf atas ketidaknyamanan yang terjadi.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Estate Department (ED) untuk ditindaklanjuti. Tim teknis kami akan melakukan pemeriksaan dan penggantian lampu sesuai dengan prosedur yang berlaku. Mohon pastikan Anda berada di kamar atau dapat dihubungi saat tim teknis datang untuk melakukan pengecekan, agar proses perbaikan dapat berjalan lancar.
+
+Apabila terdapat perkembangan lebih lanjut, kami akan segera menginformasikan kepada Anda. Untuk pertanyaan atau kebutuhan mendesak lainnya, silakan menghubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+90724CC5-CE4B-4CB3-9985-800C5FB98710,Estate Department,"pagi kak, minta tolong service ac kamar [KAMAR_ANONIM] 0621 yaa kak, terime kasih kak",Estate Department,AC Service,Medium,AC,0.97,1,"Penghuni kamar 0621 secara eksplisit meminta service AC kamar. Kerusakan/perawatan fisik AC merupakan tanggung jawab Estate Department dengan sub-kategori resmi 'AC Service'. Tidak ada indikasi darurat (tidak disebutkan AC mati total atau korsleting), sehingga urgensi dinilai Medium.","Dear Penghuni Kamar 0621,
+
+Selamat pagi dan terima kasih atas informasi yang telah Anda sampaikan kepada kami.
+
+Kami mengonfirmasi bahwa laporan Anda terkait permintaan service AC di Kamar 0621 telah kami terima dan telah kami teruskan kepada Estate Department untuk ditindaklanjuti. Tim Estate Department akan melakukan pemeriksaan dan perawatan AC di kamar Anda sesuai dengan prosedur yang berlaku.
+
+Sebagai panduan awal, mohon kiranya Anda dapat memastikan bahwa ada seseorang di dalam kamar saat petugas kami datang untuk melakukan service, serta memudahkan akses ke unit AC yang bersangkutan. Apabila diperlukan, tim kami akan menghubungi Anda terlebih dahulu untuk menginformasikan jadwal kedatangan petugas.
+
+Kami mohon maaf atas ketidaknyamanan yang Anda alami. Apabila terdapat pertanyaan lebih lanjut, Anda dapat menghubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+AAA17442-5414-466D-9C84-F5581F1CFE3A,Estate Department,Ac bunyi melengking seperti jangkrik keras sekali,Estate Department,AC Service,Medium,AC,0.95,1,"Keluhan berupa bunyi melengking keras dari unit AC merupakan gangguan mekanis pada komponen AC (kemungkinan bearing fan/blower atau kompresor). Sesuai pemetaan resmi, kerusakan fisik AC termasuk sub-kategori 'AC Service' yang ditangani Estate Department (ED). Urgensi Medium karena AC masih beroperasi namun menimbulkan kebisingan mengganggu, bukan kondisi darurat.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasinya mengenai keluhan bunyi melengking keras pada unit AC di kamar tidur Anda. Kami memahami bahwa kebisingan tersebut tentunya sangat mengganggu kenyamanan dan istirahat Anda.
+
+Laporan Anda telah kami terima dan teruskan kepada Estate Department (ED) sebagai departemen yang bertanggung jawab atas layanan perawatan dan perbaikan fasilitas AC. Tim teknis kami akan melakukan pemeriksaan pada unit AC Anda untuk mengidentifikasi penyebab bunyi tersebut (kemungkinan berasal dari komponen mekanis seperti bearing fan/blower atau kompresor) dan melakukan tindakan perbaikan yang diperlukan.
+
+Sebagai panduan awal, mohon kesediaan Anda untuk:
+1. Memastikan ada orang di kamar saat tim teknis datang untuk pemeriksaan, atau menginformasikan kepada Front Desk mengenai waktu yang Anda perlukan.
+2. Menjaga area sekitar unit AC tetap mudah diakses oleh tim teknis.
+3. Sementara waktu, Anda dapat mematikan unit AC apabila bunyi dirasa terlalu mengganggu, dan segera laporkan kembali bila muncul kondisi tidak biasa lainnya.
+
+Tim kami akan menghubungi Anda untuk mengonfirmasi jadwal pemeriksaan. Kami mohon maaf atas ketidaknyamanan yang terjadi dan terima kasih atas kesabaran serta kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+DC3136DD-E6C3-48FB-98CB-784E34192B74,Estate Department,"hujan deras, atapnya bocor di kamar [KAMAR_ANONIM]",Estate Department,Building Facilities,High,Atap Kamar (Bocor),0.95,1,Keluhan kebocoran atap kamar akibat hujan deras merupakan kerusakan fisik bangunan yang menjadi tanggung jawab Estate Department (sub-kategori Building Facilities). Urgensi High karena kebocoran air dapat merusak perabot/instalasi listrik kamar dan berpotensi memburuk jika hujan berlanjut.,"Dear Penghuni Binus Square,
+
+Terima kasih atas informasi yang telah Anda sampaikan kepada kami. Kami turut prihatin atas kendala kebocoran atap di kamar Anda yang terjadi akibat hujan deras. Kami memahami bahwa kondisi ini dapat mengganggu kenyamanan dan berpotensi menimbulkan kerusakan pada barang-barang Anda.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Estate Department (ED) sebagai departemen yang bertanggung jawab atas pemeliharaan dan perbaikan fasilitas bangunan. Tim ED akan segera melakukan pemeriksaan dan penanganan pada atap kamar Anda.
+
+Sebagai langkah awal, mohon perkenankan kami memberikan beberapa panduan:
+1. Mohon pastikan terdapat penghuni di dalam kamar saat tim teknisi datang untuk melakukan pemeriksaan dan perbaikan.
+2. Untuk sementara, mohon jauhkan barang-barang elektronik dan perabot dari area yang terkena tetesan air guna mencegah kerusakan.
+3. Apabila kebocoran semakin parah atau terdapat kondisi darurat, mohon segera menghubungi Front Desk agar dapat ditindaklanjuti dengan cepat.
+
+Kami akan menginformasikan kembali kepada Anda mengenai jadwal kunjungan tim teknisi. Kami mohon maaf atas ketidaknyamanan yang terjadi dan terima kasih atas kesabaran serta kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+1D00AB6B-A255-4B57-96DB-3E9D76B2F47E,Estate Department,"Dear ED, Saya mau memberikan keluhan mengenai toilet di lt.5 tower D, sayap kiri dari lift. Toilet di bagian ini sepertinya tidak pernah dibersihkan dalamnya, petugas kebersihan hanya membersihkan lantai yang di luarnya saja sehingga di dalam sudah terlihat sangat jorok. Membuat saya tidak nyaman untuk memakainnya. Ada juga beberapa toilet yang drainnya mampet sehingga air tergenang di lantai. Di bilik no.2(jongkok) dan no.4. Tolong segera di tindak lanjuti, karena hal ini membuat saya sangat tidak nyaman tinggal di BS. Terima Kasih. Warm regards, Siska.",Estate Department,Cleaning Service,High,Toilet (Bilik Toilet & Drainase Lantai),0.95,1,"Keluhan berfokus pada kebersihan toilet (bagian dalam tidak pernah dibersihkan, terlihat jorok) serta drainase mampet yang menyebabkan air tergenang di bilik no.2 dan no.4. Keduanya merupakan ranah Estate Department: kebersihan/pest control masuk sub-kategori 'Cleaning Service', sedangkan drainase mampet termasuk pemeliharaan fisik ('Room Maintenance'). Urgensi High karena kondisi sanitasi kotor dan genangan air berpotensi menimbulkan risiko kesehatan serta ketidaknyamanan penghuni, meski bukan keadaan darurat (tidak ada kebocoran parah/korsleting).","Dear Siska,
+
+Terima kasih atas informasi dan laporan yang telah Anda sampaikan kepada kami. Kami sangat memahami ketidaknyamanan yang Anda rasakan terkait kondisi kebersihan dan drainase toilet di Lt. 5 Tower D, sayap kiri dari lift, khususnya pada bilik no. 2 (jongkok) dan no. 4.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Estate Department untuk segera ditindaklanjuti. Tim terkait akan melakukan pemeriksaan serta penanganan pada area toilet tersebut, meliputi proses pembersihan bagian dalam bilik toilet dan pengecekan saluran drainase yang mampet agar genangan air dapat segera diatasi.
+
+Kami mohon kesediaan Anda untuk memberikan akses apabila tim kami memerlukan pemeriksaan lebih lanjut di area tersebut. Kami juga akan memastikan proses tindak lanjut berjalan sesuai prosedur demi kenyamanan dan kesehatan seluruh penghuni Binus Square.
+
+Kami menghargai kepedulian Anda dalam menjaga kualitas fasilitas hunian. Apabila terdapat kendala lain atau membutuhkan informasi lebih lanjut, silakan menghubungi Front Desk Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+10A05D92-02F8-41B2-BC3A-9E94B78259D3,Estate Department,Bisa minta tolong sekarang ke kamar? Soalnya bunyinya makin parah dan ngeluarin batu es,Estate Department,AC Service,High,AC (Unit Pendingin),0.95,1,"Penghuni melaporkan unit pendingin/AC di kamar mengeluarkan bunyi yang makin parah dan mengeluarkan batu es (indikasi pembentukan es/kerusakan komponen pendingin). Ini merupakan kerusakan fisik peralatan kamar sehingga menjadi tanggung jawab Estate Department dengan sub-kategori resmi 'AC Service'. Urgensi High karena penghuni meminta penanganan segera dan kondisi berpotensi memburuk (es menumpuk, potensi kebocoran air/kerusakan kompresor).","Dear Penghuni Binus Square,
+
+Terima kasih atas laporan yang telah Anda sampaikan. Kami turut memahami bahwa bunyi AC yang semakin parah serta adanya batu es yang keluar dari unit tentu membuat Anda tidak nyaman, terutama karena hal ini terjadi di kamar tidur Anda.
+
+Kami informasikan bahwa laporan Anda telah kami terima dan telah kami teruskan kepada Estate Department (ED) untuk segera ditindaklanjuti. Mengingat kondisi unit yang berpotensi memburuk, laporan ini kami tandai dengan prioritas tinggi agar dapat ditangani secepatnya.
+
+Sebagai panduan awal, mohon pastikan Anda berada di kamar atau memberikan akses kepada staf teknis saat mereka datang untuk melakukan pemeriksaan dan perbaikan. Untuk sementara, kami sarankan agar Anda tidak mengoperasikan unit AC tersebut dan tidak menyentuh bagian yang mengeluarkan es, demi keamanan dan kenyamanan Anda.
+
+Tim kami akan menghubungi Anda kembali untuk menginformasikan jadwal kunjungan teknis. Apabila terdapat perkembangan atau kebutuhan mendesak lainnya, silakan menghubungi Front Desk Binus Square.
+
+Kami mohon maaf atas ketidaknyamanan yang terjadi dan terima kasih atas kesabaran serta kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+83F57706-0119-4B55-89F1-8C954849C454,Operations,"Selamat sore, saya mau nanya, ini untuk wifi bs kan loginnya melalui website, nah ini saya mau login ga bisa katena di chrome tulisannya lama ini tidak tersedia, jadi gabisa login login ke wifi nya, solusinya apa yah?",Operations,Internet,Medium,WiFi Login / Captive Portal,0.97,1,"Keluhan secara eksplisit menyangkut ketidakmampuan login ke jaringan WiFi Binus Square melalui halaman website (captive portal) yang menampilkan pesan error di Chrome. Sesuai aturan Hard Reroute, seluruh permasalahan WiFi/internet/login jaringan menjadi tanggung jawab Operations (OP) dengan sub-kategori resmi 'Internet'. Urgensi Medium karena menghambat akses internet penghuni namun bukan kondisi darurat fisik.","Dear Penghuni Binus Square,
+
+Selamat sore. Terima kasih atas informasi yang telah Anda sampaikan kepada kami.
+
+Kami memahami kendala yang Anda alami terkait proses login WiFi Binus Square melalui halaman website (captive portal) yang menampilkan pesan error di browser Chrome. Kami mohon maaf atas ketidaknyamanan ini.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Operations (OP) untuk ditindaklanjuti. Sebagai panduan awal, kami sarankan Anda mencoba beberapa langkah berikut:
+1. Pastikan Anda terhubung ke jaringan WiFi Binus Square yang benar.
+2. Coba akses halaman login melalui browser lain (misalnya Firefox, Edge, atau Safari) atau gunakan mode incognito/private browsing.
+3. Bersihkan cache dan cookie browser Chrome Anda, kemudian muat ulang halaman login.
+4. Pastikan perangkat Anda tidak menggunakan VPN atau pengaturan DNS kustom yang dapat menghambat akses captive portal.
+
+Tim Operations akan segera melakukan pengecekan pada sistem jaringan dan captive portal. Apabila kendala masih berlanjut, mohon informasikan kembali kepada kami disertai tangkapan layar (screenshot) pesan error yang muncul agar dapat kami tindak lanjuti lebih lanjut.
+
+Terima kasih atas perhatian dan kerja sama Anda. Kami akan berupaya memberikan solusi terbaik secepatnya.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+999806ED-F9ED-4CB6-9FEA-7528689813FC,Operations,"halo siang, kan aku dapet surat merger boarder kan, nah udh aku contact trs kita sama2 gaada yg mau pindah soalnya barang2nya banyak yg dipindahin. kira2 bisa merger sm boarder yg lantainya gak beda jauh bgt gak ya? makasihh",Operations,Room Change,Low,Surat Merger Boarder / Penempatan Kamar,0.9,1,"Penghuni menerima surat merger boarder dan meminta penyesuaian pasangan merger dengan boarder di lantai yang berdekatan karena kendala pemindahan barang. Permintaan utama berkaitan dengan pengaturan/penempatan kamar (room merger/room change) yang merupakan ranah Operations (Front Office). Tidak ada indikasi kerusakan fisik (ED), tagihan (FN), kontrak/renewal (MR), maupun pelanggaran tata tertib (SO).","Dear Penghuni Binus Square,
+
+Terima kasih atas informasinya dan mohon maaf atas ketidaknyamanan yang timbul terkait proses merger boarder ini. Kami memahami bahwa memindahkan barang bawaan dalam jumlah banyak tentu bukan hal yang mudah, sehingga permintaan Anda untuk menyesuaikan pasangan merger dengan boarder di lantai yang berdekatan sangat kami mengerti.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Operations (Front Office) untuk ditindaklanjuti. Tim Operations akan meninjau kembali penempatan merger Anda dan mengupayakan penyesuaian dengan boarder di lantai yang tidak terlalu jauh, sesuai dengan ketersediaan kamar dan kebijakan penempatan yang berlaku.
+
+Untuk mempercepat prosesnya, kami sarankan Anda turut menyampaikan preferensi nama atau nomor kamar boarder yang Anda harapkan kepada Front Desk, serta memastikan komunikasi dengan calon pasangan merger tetap berjalan. Tim Operations akan menghubungi Anda kembali melalui email atau telepon mengenai hasil peninjauan tersebut.
+
+Kami menghargai kesabaran Anda selama proses ini berlangsung. Apabila ada pertanyaan lebih lanjut, jangan ragu untuk menghubungi Front Desk Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+0780F57C-C98C-4A71-92E0-A0E6DB9873CB,Operations,"Banyak meja kosong yang kotor, terutama saat jam malam. Tolong diminta cleaning servicenya agar membersihkan meja-meja setelah dipakai boarder. nb: piring dan gelas kosong sudah dipindahkan oleh boarder ke tray, tetapi kadang masih ada bekas makanan, minyak, dsb di atas meja. Terima kasih",Estate Department,Cleaning Service,Medium,Meja Makan (Area Boarder),0.93,0,"Keluhan berfokus pada kebersihan meja (bekas makanan, minyak, dsb) dan permintaan penjadwalan/peningkatan kerja cleaning service, khususnya pada jam malam. Kebersihan area bersama dan pengelolaan petugas cleaning service merupakan tanggung jawab Estate Department dengan sub-kategori resmi 'Cleaning Service'. Tidak ada indikasi masalah teknis internet, tagihan, maupun administrasi sewa, sehingga tidak ada kebutuhan reroute ke departemen lain. Urgensi Medium karena mengganggu kenyamanan dan higienitas area bersama namun bukan kondisi darurat.","Dear Penghuni,
+
+Terima kasih atas informasi dan kepedulian Anda terhadap kebersihan area meja makan bersama. Kami telah menerima laporan Anda dan telah meneruskannya kepada Estate Department untuk ditindaklanjuti.
+
+Estate Department akan melakukan pengecekan serta pengingat kepada petugas cleaning service agar meningkatkan pembersihan meja-meja di area makan, terutama pada jam malam, termasuk membersihkan sisa makanan, minyak, atau bekas pakai lainnya setelah meja digunakan. Kami juga mengapresiasi Anda dan penghuni lain yang telah memindahkan piring dan gelas kosong ke tray.
+
+Untuk mendukung hal ini, mohon tetap menjaga kebersihan meja setelah digunakan dan apabila masih menemukan meja yang kotor, Anda dapat menyampaikan informasi tersebut kepada petugas Front Desk agar dapat segera diteruskan ke tim terkait.
+
+Kami mohon maaf atas ketidaknyamanan yang terjadi. Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+12AE14D7-2DD6-490E-BEDF-F4B651839B6A,Operations,nonton youtube lancar tapi pas streaming twitch suka tiba2 tidak jalan internetnya.. tolong di cek mas saya sudah coba pakai kabel sama saja tidak stabil,Operations,Internet,Medium,"Koneksi Internet / WiFi (jaringan kamar, termasuk kabel LAN)",0.96,1,"Keluhan inti adalah koneksi internet tidak stabil (YouTube lancar namun streaming Twitch tiba-tiba gagal, dan sudah dicoba via kabel LAN tetap tidak stabil). Sesuai aturan Hard Reroute, keluhan jaringan internet/WiFi/LAN wajib ditangani Operations (OP) dengan sub-kategori resmi 'Internet'. Tidak ada indikasi kerusakan fisik perangkat atau tagihan, sehingga bukan ED/FN. Urgensi Medium karena layanan masih sebagian berfungsi dan bersifat non-darurat.","Dear Penghuni,
+
+Terima kasih atas informasinya mengenai kendala koneksi internet yang Anda alami, khususnya saat streaming Twitch yang tiba-tiba terputus meskipun YouTube berjalan lancar, termasuk saat menggunakan kabel LAN.
+
+Kami telah menerima laporan Anda dan telah meneruskannya ke departemen Operations (OP) untuk ditindaklanjuti. Tim Operations akan melakukan pemeriksaan pada jaringan internet di kamar Anda, termasuk koneksi WiFi dan jalur kabel LAN, untuk memastikan penyebab ketidakstabilan tersebut.
+
+Sebagai panduan awal, mohon pastikan perangkat Anda (laptop/PC) dalam keadaan menyala dan terhubung saat tim kami melakukan pengecekan. Jika diperlukan akses ke dalam kamar, tim kami akan menghubungi Anda terlebih dahulu untuk mengatur waktu yang sesuai. Anda juga dapat mencoba memeriksa kembali koneksi kabel LAN pada port kamar untuk memastikan tidak ada koneksi yang longgar.
+
+Kami mohon kesabaran Anda selama proses pemeriksaan berlangsung. Tim Operations akan segera menindaklanjuti laporan ini dan memberikan informasi lebih lanjut apabila diperlukan.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+9150935B-EE66-4B0D-AC1E-31011820A8A0,Operations,intrnet dikamar [KAMAR_ANONIM] tdk bsa digunakan dr pagi tadi slalu mncul page baru dgn tulisan 'it seems you forgot to pay this month's bill',Operations,Internet,Medium,WiFi / Jaringan Internet Kamar,0.95,1,"Keluhan utama adalah gangguan akses internet/WiFi di kamar yang tidak dapat digunakan sejak pagi dan selalu menampilkan halaman captive portal dengan pesan 'it seems you forgot to pay this month's bill'. Sesuai aturan Hard Reroute, keluhan WiFi/internet/LAN/login captive portal WAJIB ditangani Operations (OP) dengan sub-kategori 'Internet'. Pesan tagihan yang muncul adalah bagian dari mekanisme captive portal, bukan keluhan nominal tagihan listrik kWh, sehingga bukan ranah Finance. Urgensi Medium karena layanan internet terganggu namun tidak berbahaya.","Dear Penghuni [KAMAR_ANONIM],
+
+Terima kasih atas informasinya dan mohon maaf atas ketidaknyamanan yang Anda alami terkait gangguan akses internet di kamar Anda. Kami memahami bahwa koneksi internet yang tidak dapat digunakan sejak pagi tentu sangat mengganggu aktivitas Anda.
+
+Kami telah menerima laporan Anda dan telah meneruskannya kepada Departemen Operations untuk segera ditindaklanjuti. Pesan 'it seems you forgot to pay this month's bill' yang muncul pada halaman captive portal merupakan bagian dari mekanisme sistem jaringan, dan tim Operations akan melakukan pengecekan serta penyesuaian pada akun/sistem jaringan kamar Anda.
+
+Sebagai panduan awal, mohon pastikan perangkat Anda terhubung ke jaringan WiFi Binus Square yang benar, dan apabila muncul kembali halaman captive portal, Anda dapat mencoba memuat ulang halaman tersebut. Tim Operations akan menghubungi Anda apabila diperlukan akses ke kamar atau tindakan lanjutan lainnya.
+
+Kami akan menginformasikan perkembangan penanganan secepatnya. Terima kasih atas kesabaran dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+874B55F8-A9F7-4312-98F5-C9BF19C5657D,Operations,"Permohonan surat domisili untuk keperluan pembuatan paspor dengan data sebagai berikut: NIK: 3578091008980004 Nama: Andreas Martin Tempat/tanggal lahir: Surabaya/10 Agustus 1998 Jenis Kelamin: Laki-laki Alamat asal: Nginden Intan Timur 8 E3-22, Surabaya Agama: Katolik Status perkawinan: Belum kawin Pekerjaan: Pelajar/mahasiswa Kewarganegaraan: Indonesia Keperluan: pembuatan paspor untuk keperluan lomba Terima kasih",Operations,Mail and Package,Low,Surat Domisili (Dokumen Administratif),0.62,1,"Penghuni mengajukan permohonan surat keterangan domisili untuk keperluan pembuatan paspor. Ini merupakan layanan administrasi/dokumen yang diterbitkan oleh Front Office, sehingga ditangani oleh Operations (OP). Tidak ada unsur kerusakan fisik (ED), tagihan (FN), kontrak/promo (MR), maupun perilaku/tata tertib (SO). Kategori resmi terdekat adalah layanan dokumen/surat di lingkup Front Office ('Mail and Package'); karena taksonomi tidak memiliki sub-kategori khusus 'Surat Domisili', confidence diturunkan ke level cukup yakin.","Dear Andreas Martin,
+
+Terima kasih atas informasi dan permohonan yang telah Anda sampaikan kepada kami. Kami mengonfirmasi bahwa permohonan Surat Keterangan Domisili untuk keperluan pembuatan paspor Anda telah kami terima dan telah diteruskan ke departemen Operations (Front Office) untuk diproses lebih lanjut.
+
+Sebagai panduan awal, mohon Anda dapat menyiapkan dan membawa dokumen pendukung berikut ke Front Desk Binus Square pada jam layanan administrasi:
+1. Kartu identitas penghuni (KTM/Kartu Binus Square) dan KTP asli;
+2. Fotokopi data diri sesuai informasi yang Anda kirimkan (NIK, nama, tempat/tanggal lahir, alamat asal, dan data pendukung lainnya);
+3. Surat keterangan aktif sebagai mahasiswa (bila diperlukan);
+4. Menyebutkan keperluan penggunaan surat, yaitu pembuatan paspor untuk keperluan lomba.
+
+Tim Front Office akan memverifikasi kelengkapan data Anda dan menginformasikan estimasi waktu penyelesaian surat. Apabila terdapat dokumen tambahan yang diperlukan, staf kami akan menghubungi Anda melalui kontak yang terdaftar.
+
+Kami memahami bahwa dokumen ini penting bagi keperluan Anda, sehingga kami akan berupaya memprosesnya dengan sebaik mungkin. Apabila ada pertanyaan lebih lanjut, silakan menghubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+FF00F372-24B0-49ED-874F-B74AF74DEA0F,Operations,"Selamat malam, pada hari ini saya Michael Wijaya ingin menyampaikan bahwa saya telat untuk clock in dikarenakan jalan pulang macet. Terima kasih.",Student Support Office,Rules and Regulations,Low,Clock In / Presensi Penghuni,0.82,0,"Laporan bukan keluhan fasilitas fisik, melainkan pemberitahuan keterlambatan clock in (presensi) yang beralasan kemacetan. Hal ini berkaitan dengan tata tertib dan regulasi hunian asrama (kewajiban presensi/clock in) serta potensi sanksi pelanggaran, sehingga ditangani oleh Student Support Office pada sub-kategori Rules and Regulations. Urgensi rendah karena bersifat administratif/pemberitahuan, bukan kerusakan atau bahaya.","Dear Michael Wijaya,
+
+Selamat malam dan terima kasih atas informasi yang telah Anda sampaikan kepada kami. Kami memahami bahwa keterlambatan clock in yang Anda alami hari ini disebabkan oleh kondisi lalu lintas yang macet saat perjalanan pulang.
+
+Laporan Anda telah kami terima dan teruskan kepada Student Support Office (SO) untuk ditindaklanjuti sesuai dengan ketentuan tata tertib hunian yang berlaku. Tim SO akan meninjau keterangan Anda sebagai bagian dari proses pencatatan presensi dan akan menghubungi Anda apabila diperlukan informasi atau dokumen tambahan.
+
+Sebagai panduan awal, mohon pastikan Anda tetap melakukan clock in sesegera mungkin setelah tiba di Binus Square, dan simpan bukti atau keterangan pendukung (jika ada) terkait kondisi kemacetan tersebut untuk keperluan verifikasi. Kami juga mengingatkan agar ke depannya Anda dapat mengantisipasi waktu perjalanan guna memenuhi kewajiban presensi tepat waktu.
+
+Kami menghargai keterbukaan Anda dalam menyampaikan hal ini. Apabila ada pertanyaan lebih lanjut, silakan menghubungi Front Desk atau Student Support Office.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+CCFE4D2F-A080-432C-A572-E724D6C098F7,Operations,"Hallo, saya willy dari kamar [KAMAR_ANONIM].28, kemarin room [KAMAR_ANONIM] saya sudah datang tetapi belum ada wifi. jadi mau nanya kapan akan dipasangkan wifi untuk room [KAMAR_ANONIM] saya ya?",Operations,Internet,Medium,WiFi Router,0.95,1,"Penghuni menanyakan kapan WiFi akan dipasang di kamarnya karena belum tersedia jaringan internet. Keluhan terkait jaringan internet/WiFi merupakan kewenangan Operations (OP) sesuai sub-kategori resmi 'Internet'. Tidak ada indikasi kerusakan fisik bangunan sehingga bukan Estate Department. Urgensi Medium karena bersifat permintaan pemasangan/pertanyaan status layanan, bukan kondisi darurat.","Dear Willy,
+
+Terima kasih atas informasi yang telah Anda sampaikan kepada kami. Kami memahami kendala yang Anda alami terkait belum tersedianya jaringan WiFi di kamar [KAMAR_ANONIM].28.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Operations (OP) untuk ditindaklanjuti. Tim Operations akan melakukan pengecekan terkait status pemasangan WiFi Router di kamar Anda dan akan menginformasikan jadwal pemasangan kepada Anda secepatnya.
+
+Sebagai panduan awal, mohon pastikan Anda berada di kamar atau dapat dihubungi pada saat tim teknis datang untuk melakukan pemasangan, agar proses dapat berjalan lancar. Apabila Anda memiliki pertanyaan lanjutan, silakan menghubungi Front Desk Binus Square.
+
+Kami mohon maaf atas ketidaknyamanan yang terjadi. Terima kasih atas kesabaran dan pengertiannya.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+CED6107A-9FFC-4052-BFF6-79906FD8D69F,Operations,Ini internetnya 1 kamar [KAMAR_ANONIM] lagi eror. Punya saya dan room [KAMAR_ANONIM] saya sama sama no internet acces. Tadi routernya 22 nya udah coba di restart copot semua kabel trus pasang lagi. Tapi reaksi masi sama,Operations,Internet,High,Router / Jaringan Internet Kamar (Router 22),0.97,1,"Keluhan secara eksplisit menyebut tidak ada akses internet di dua kamar dan troubleshooting restart router sudah gagal. Sesuai aturan Hard Reroute, keluhan jaringan internet/WiFi/LAN wajib dirutekan ke Operations (OP) dengan sub-kategori resmi 'Internet'. Urgensi High karena layanan internet mati total untuk lebih dari satu kamar dan perbaikan mandiri sudah tidak berhasil, sehingga perlu penanganan teknis segera.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasi yang telah Anda sampaikan kepada kami. Kami memahami kendala yang Anda alami terkait tidak adanya akses internet di kamar Anda dan kamar rekan Anda, serta upaya restart router yang telah Anda lakukan namun belum membuahkan hasil. Kami turut menyesal atas ketidaknyamanan ini.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Operations (OP) untuk ditindaklanjuti. Tim teknis kami akan segera melakukan pemeriksaan pada Router 22 dan jaringan internet di area kamar Anda untuk mengidentifikasi penyebab gangguan dan melakukan perbaikan yang diperlukan.
+
+Mengingat kendala ini berdampak pada lebih dari satu kamar, kami akan memprioritaskan penanganannya. Mohon kesediaan Anda untuk tetap berada di kamar atau memberikan akses kepada tim teknis kami saat mereka datang melakukan pemeriksaan, agar proses perbaikan dapat berjalan lancar. Kami juga menyarankan agar perangkat router tidak dimodifikasi lebih lanjut selama proses penanganan berlangsung.
+
+Kami akan menginformasikan perkembangan penanganan kepada Anda secepatnya. Apabila terdapat pertanyaan lebih lanjut, Anda dapat menghubungi Front Desk Binus Square.
+
+Terima kasih atas kesabaran dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+B5F3D7ED-EE24-4E26-8318-4593CB009B23,Operations,ac dikamar [KAMAR_ANONIM] bocor lagi,Estate Department,AC Service,High,AC,0.97,0,"Keluhan menyebut AC di kamar bocor lagi (kebocoran berulang). Kerusakan fisik AC merupakan ranah Estate Department dengan sub-kategori resmi 'AC Service'. Karena kebocoran bersifat berulang dan berpotensi merusak perabot/area kamar serta mengganggu kenyamanan, urgensi ditetapkan High.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasinya mengenai kebocoran AC di kamar [KAMAR_ANONIM] yang kembali terjadi. Kami memahami bahwa situasi ini tentunya mengganggu kenyamanan Anda, terutama karena kebocoran bersifat berulang.
+
+Laporan Anda telah kami terima dan teruskan kepada Estate Department untuk ditindaklanjuti. Tim teknis akan melakukan pemeriksaan dan perbaikan pada unit AC di kamar Anda sesuai dengan prosedur yang berlaku. Mengingat sifat kebocoran yang berulang, tim kami akan memprioritaskan penanganan agar tidak menimbulkan kerusakan lebih lanjut pada perabot atau area kamar.
+
+Sebagai panduan awal, mohon pastikan ada penghuni di dalam kamar saat tim teknis datang untuk melakukan pemeriksaan. Tim kami akan menghubungi Anda terlebih dahulu untuk menginformasikan jadwal kunjungan. Sementara itu, Anda dapat menggunakan wadah penampung sementara di bawah titik kebocoran dan menghindari menyentuh bagian kelistrikan AC demi keselamatan.
+
+Kami mohon maaf atas ketidaknyamanan yang terjadi. Terima kasih atas kesabaran dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+B4126451-FFFC-40FD-B18C-F728CB02A753,Finance,Konfirmasi pembayaran kelebihan listrik periode September - Oktober 2018 atas nama I Putu Prema Ananda D.N kamar [KAMAR_ANONIM]. Bukti bayar terlampir. Terima kasih.,Finance,Electricity Bill,Low,Tagihan Listrik,0.97,1,"Penghuni mengirimkan konfirmasi pembayaran kelebihan kuota listrik (kWh) periode September–Oktober 2018 beserta bukti transfer. Ini merupakan urusan administratif tagihan listrik bulanan yang menjadi kewenangan Finance (sub-kategori resmi 'Electricity Bill'), bukan kerusakan fisik kelistrikan (Estate). Tidak ada indikasi urgensi darurat sehingga tingkat urgensi Low.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasi dan bukti pembayaran yang telah Anda kirimkan terkait konfirmasi pembayaran kelebihan listrik periode September–Oktober 2018 atas nama I Putu Prema Ananda D.N, kamar [KAMAR_ANONIM].
+
+Kami mengonfirmasi bahwa laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Finance untuk diverifikasi lebih lanjut. Tim Finance akan melakukan pengecekan terhadap bukti pembayaran dan menyesuaikannya dengan catatan tagihan listrik Anda. Proses verifikasi ini umumnya memerlukan waktu 1–3 hari kerja.
+
+Sebagai panduan awal, mohon pastikan bukti pembayaran yang Anda lampirkan jelas dan sesuai dengan nominal tagihan. Apabila diperlukan informasi tambahan, Tim Finance akan menghubungi Anda melalui kontak yang terdaftar. Anda juga dapat menindaklanjuti dengan menghubungi Front Desk apabila status konfirmasi belum diterima dalam waktu yang disebutkan.
+
+Kami memahami pentingnya kepastian atas pembayaran Anda dan akan memastikan proses ini berjalan dengan baik. Terima kasih atas kesabaran dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+5D40FA04-30DD-48C6-825B-29129486E6D8,Finance,"Selamat Sore, Boleh minta bantuannya untuk mengecek dana saya sekarang yang ada di BS? Karena sebelumnya saya freeze di semester lalu. Saya barusan juga menelpon marketing, apabila ingin memperpanjang selama 4 bulan ke depan perlu tambahan 1.8jt, apabila 12 bulan jadinya tambah berapa ya? Terima kasih.",Marketing,Renewal,Low,Kontrak Sewa Kamar (Perpanjangan) & Dana Deposit Terfreeze,0.82,0,"Permintaan utama penghuni adalah perpanjangan sewa kamar (4 bulan vs 12 bulan) beserta perhitungan tambahan biayanya, yang merupakan ranah Marketing (sub-kategori Renewal). Permintaan pengecekan dana yang di-freeze hanya bersifat pendukung/administratif terkait kontrak sewa, bukan pencairan deposit ke rekening (Finance/Security Deposit). Karena tidak ada indikasi kerusakan fisik maupun gangguan layanan, urgensi dinilai Low.","Dear Penghuni Binus Square,
+
+Selamat sore. Terima kasih atas informasi dan pertanyaan yang Anda sampaikan kepada kami.
+
+Kami telah menerima laporan Anda dan telah meneruskannya kepada Departemen Marketing untuk ditindaklanjuti. Departemen Marketing akan membantu mengecek status dana Anda yang ter-freeze pada semester sebelumnya, serta memberikan informasi rinci mengenai perhitungan biaya perpanjangan sewa kamar untuk durasi 4 bulan maupun 12 bulan ke depan.
+
+Sebagai panduan awal, mohon kesediaan Anda untuk menunggu konfirmasi lanjutan dari tim Marketing melalui kontak yang terdaftar. Apabila diperlukan verifikasi data, tim kami akan menghubungi Anda untuk memastikan kelengkapan informasi kontrak sewa Anda.
+
+Kami memahami pentingnya kejelasan informasi ini bagi Anda. Oleh karena itu, kami akan berupaya memberikan respons secepat mungkin. Jika Anda memiliki pertanyaan tambahan, jangan ragu untuk menghubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+05AC252D-B305-4BB6-84F4-1FBF8693E884,Finance,"Permisi Pak, Bu. Yang pembayaran untuk term berikutnya paling lambat tanggal 12 Juni. Kalau saya bayarnya diundur jadi tanggal 19 boleh tidak? Soalnya orang tua saya baru bisa bayar di tanggal segitu. Terima kasih",Finance,Room Payment and Due Date,Low,Pembayaran Sewa Kamar (Term Berikutnya),0.96,1,"Penghuni menanyakan penundaan batas waktu pembayaran sewa term berikutnya dari 12 Juni menjadi 19 Juni karena keterbatasan waktu pembayaran dari orang tua. Ini murni permintaan keringanan/penyesuaian jatuh tempo pembayaran sewa kamar, yang merupakan ranah administrasi tagihan dan jatuh tempo (Room Payment and Due Date) di Finance (FN). Tidak ada unsur kerusakan fisik (ED), jaringan internet (OP), maupun kontrak/checkout (MR). Urgensi Low karena bersifat administratif dan masih dalam tenggat.","Dear Penghuni, terima kasih atas informasi dan pertanyaan yang telah disampaikan. Kami mengonfirmasi bahwa permohonan penundaan batas waktu pembayaran sewa kamar untuk term berikutnya dari tanggal 12 Juni menjadi tanggal 19 Juni telah kami terima dan teruskan kepada departemen Finance untuk ditinjau lebih lanjut. Tim Finance akan melakukan pemeriksaan terkait permohonan tersebut dan akan menghubungi Anda melalui kontak yang terdaftar untuk memberikan informasi mengenai proses dan keputusan yang berlaku. Mohon pastikan nomor telepon dan email Anda aktif agar komunikasi dapat berjalan lancar. Kami memahami situasi yang Anda alami dan akan membantu proses ini sesuai ketentuan yang berlaku. Terima kasih atas perhatian dan kerja sama Anda. Salam, Tim Manajemen Binus Square.",,,,,,,,,
+EF367793-1893-442E-9746-BE625D0DF6B8,Finance,"Siang, permisi mau tnya ini untuk durasi kamar [KAMAR_ANONIM] aktif sampai tanggal berapa ya? sama nanti kalo mau checkout perlu apa aja. terima kasih sebelumnya",Marketing,Check Out,Low,Kontrak Sewa Kamar (Durasi Aktif Kamar & Prosedur Check Out),0.93,0,"Penghuni menanyakan dua hal administratif: (1) tanggal berakhirnya masa aktif kamar [KAMAR_ANONIM] dan (2) prosedur serta berkas yang diperlukan untuk checkout. Keduanya merupakan ranah Marketing (MR) dengan sub-kategori resmi 'Check Out' (prosedur keluar asrama & pemeriksaan kamar akhir) serta informasi masa kontrak sewa. Tidak ada indikasi kerusakan fisik, gangguan internet, maupun tagihan, sehingga bukan ED/OP/FN. Sifatnya pertanyaan administratif non-darurat sehingga urgensi Low.","Dear Penghuni Binus Square,
+
+Siang, terima kasih atas pertanyaan yang Anda sampaikan. Kami mengapresiasi inisiatif Anda untuk memastikan informasi terkait masa aktif kamar dan prosedur check out.
+
+Kami telah menerima dan meneruskan pertanyaan Anda kepada Departemen Marketing (MR) yang bertanggung jawab atas informasi kontrak sewa kamar dan prosedur check out. Tim Marketing akan segera menindaklanjuti dan memberikan penjelasan rinci mengenai tanggal berakhirnya masa aktif kamar [KAMAR_ANONIM] serta dokumen dan langkah-langkah yang diperlukan untuk proses check out.
+
+Sebagai panduan awal, Anda dapat mempersiapkan hal-hal berikut untuk proses check out nantinya:
+1. Kartu identitas penghuni (KTM/kartu asrama).
+2. Memastikan tidak ada tunggakan pembayaran sewa atau tagihan lainnya.
+3. Mengosongkan dan membersihkan kamar sebelum pemeriksaan akhir oleh staf.
+4. Mengembalikan kunci kamar dan inventaris yang dipinjamkan.
+
+Tim Marketing akan menghubungi Anda kembali melalui kanal resmi Binus Square dalam waktu dekat. Jika ada pertanyaan mendesak, silakan hubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+31C0A397-D243-4D92-94BA-FDD7C75CF1F8,Finance,Halo bagian Finance Binus.. Saya mau tanya mengenai pembayaran kamar [KAMAR_ANONIM] apakah ada yang mesti saya bayar dalam periode dekat ini? Soalnya kan kamar [KAMAR_ANONIM] tidak ditinggal untuk sementara waktu. Takutnya ketinggalan informasi. Kamar [KAMAR_ANONIM].17 (EDO KOKARDI) NIM [NIM_ANONIM],Finance,Room Payment and Due Date,Low,Tagihan Sewa Kamar,0.95,1,"Penghuni secara eksplisit menanyakan ke bagian Finance mengenai kewajiban pembayaran sewa kamar yang harus dibayar dalam periode dekat (jatuh tempo), karena kamar sedang tidak ditinggali sementara. Ini murni pertanyaan administratif tagihan sewa kamar dan jatuh tempo, sehingga tepat dirouting ke Finance (FN) dengan sub-kategori 'Room Payment and Due Date'. Tidak ada indikasi kerusakan fisik, gangguan internet, maupun masalah perilaku, sehingga departemen lain tidak relevan. Urgensi Low karena hanya permintaan informasi, bukan keluhan mendesak.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasinya dan salam hangat dari kami. Kami telah menerima pertanyaan Anda mengenai kewajiban pembayaran sewa kamar [KAMAR_ANONIM].17 dalam periode dekat ini, terutama karena kamar tersebut sedang tidak ditinggali untuk sementara waktu.
+
+Laporan Anda telah kami terima dan teruskan kepada Departemen Finance untuk ditindaklanjuti. Tim Finance akan meninjau status tagihan dan jatuh tempo sewa kamar Anda, kemudian akan menghubungi Anda kembali melalui email atau kanal komunikasi resmi Binus Square dengan rincian informasi pembayaran yang diperlukan.
+
+Sebagai panduan awal, mohon pastikan data kontak dan email Anda pada sistem Binus Square sudah aktif dan terbaru, sehingga informasi tagihan dapat tersampaikan dengan baik. Apabila Anda memerlukan konfirmasi lebih lanjut, Anda juga dapat menghubungi Front Desk Binus Square dengan membawa kartu identitas penghuni.
+
+Kami memahami kekhawatiran Anda agar tidak ketinggalan informasi pembayaran. Tim Finance akan segera membantu memberikan kejelasan terkait hal tersebut.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+487A2BD6-9971-4A29-8AD2-3F9C1A0218B4,Finance,OVER QUOTA EXPENSE,Operations,"Tenants (Laundry, Cafeteria, Coffee Shop, Mini Market, Copy Center)",Medium,Layanan Laundry (Kuota Laundry),0.82,0,"Keluhan mengenai OVER QUOTA EXPENSE (biaya kelebihan kuota laundry) berkaitan dengan layanan tenant laundry yang dikelola Operations. Sesuai regulasi, kelebihan kuota laundry dibayar langsung ke vendor. Meski menyangkut biaya, ini bukan tagihan listrik (Finance) maupun kerusakan fisik (Estate), melainkan keluhan layanan tenant komersial sehingga dirutekan ke Operations dengan sub-kategori Tenants.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasi yang telah Anda sampaikan terkait keluhan OVER QUOTA EXPENSE pada layanan laundry. Kami memahami bahwa hal ini dapat menimbulkan ketidaknyamanan, dan kami mengapresiasi kepedulian Anda dalam melaporkannya kepada kami.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Operations, yang bertanggung jawab atas pengelolaan layanan tenant, termasuk layanan laundry. Tim Operations akan meninjau laporan Anda terkait kelebihan kuota laundry dan akan berkoordinasi dengan vendor laundry untuk memastikan perhitungan serta penagihan biaya kelebihan kuota sesuai dengan regulasi yang berlaku.
+
+Sebagai panduan awal, perlu kami informasikan bahwa sesuai ketentuan yang berlaku, biaya kelebihan kuota laundry dibayarkan langsung kepada vendor laundry. Apabila Anda memerlukan rincian perhitungan atau ingin melakukan konfirmasi lebih lanjut, kami sarankan Anda menyiapkan bukti transaksi atau catatan pemakaian laundry Anda agar dapat membantu proses pengecekan oleh tim Operations dan vendor terkait.
+
+Tim Operations akan menindaklanjuti laporan Anda dalam waktu dekat. Kami mohon kesabaran Anda selama proses peninjauan berlangsung. Jika terdapat informasi tambahan yang ingin Anda sampaikan, silakan menghubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+70969229-910E-4F34-A1BC-DEB20D1E1E72,Finance,Selamat Pagi Pak dan Ibu. saya ingin hendak memperpanjang kontrak tempat tinggal saya di room [KAMAR_ANONIM].26 menjadi 4 bulan,Marketing,Renewal,Low,Kontrak Sewa Kamar,0.97,0,"Penghuni secara eksplisit meminta perpanjangan kontrak hunian (menjadi 4 bulan) di kamar [KAMAR_ANONIM].26. Perpanjangan kontrak sewa kamar merupakan sub-kategori resmi 'Renewal' yang ditangani oleh Marketing (MR). Tidak ada indikasi kerusakan fisik, gangguan jaringan, maupun masalah tagihan, sehingga tidak ada kebutuhan reroute ke departemen lain. Urgensi rendah karena bersifat administratif.","Dear Penghuni Binus Square,
+
+Selamat pagi dan terima kasih atas pesan yang Anda sampaikan. Kami mengonfirmasi bahwa permohonan perpanjangan kontrak hunian Anda di kamar [KAMAR_ANONIM].26 selama 4 bulan telah kami terima dengan baik.
+
+Laporan Anda telah kami teruskan kepada Departemen Marketing yang berwenang menangani proses perpanjangan kontrak sewa kamar. Tim Marketing akan meninjau permohonan Anda dan menghubungi Anda kembali melalui email atau telepon terdaftar untuk memberikan informasi mengenai prosedur, persyaratan, serta jadwal penyelesaian perpanjangan kontrak.
+
+Sebagai panduan awal, mohon pastikan data kontak dan status hunian Anda di sistem kami sudah sesuai. Apabila Anda memerlukan informasi lebih lanjut, Anda dapat menghubungi Front Desk Binus Square.
+
+Kami menghargai kesabaran Anda dan akan memastikan proses ini berjalan lancar. Terima kasih atas kepercayaan Anda kepada Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+83CB9D78-56D8-433F-82B3-2790482D1C85,Finance,"selamat sore, saya mau tanya penggunaan listrik per bulan di gabung ya? krn saya bingung maksud nya january, febuary itu apa?",Finance,Electricity Bill,Low,Tagihan Listrik,0.95,1,"Penghuni menanyakan mekanisme penagihan penggunaan listrik bulanan (apakah digabung) serta kebingungan atas label periode 'january, febuary' pada tagihan listrik. Ini murni pertanyaan administratif terkait tagihan listrik kWh bulanan, sehingga sesuai aturan koreksi mutlak dialihkan ke Finance (FN) dengan sub-kategori 'Electricity Bill'. Tidak ada indikasi kerusakan fisik kelistrikan (bukan ED) maupun masalah jaringan (bukan OP). Urgensi Low karena bersifat pertanyaan administratif tanpa dampak darurat.","Dear Penghuni Binus Square,
+
+Selamat sore dan terima kasih atas pertanyaan yang Anda sampaikan. Kami memahami kebingungan Anda terkait mekanisme penagihan penggunaan listrik bulanan serta label periode 'January, February' pada tagihan listrik Anda.
+
+Informasi ini telah kami terima dan teruskan kepada Departemen Finance untuk ditindaklanjuti. Sebagai panduan awal, tagihan listrik di Binus Square dihitung berdasarkan penggunaan kWh per periode bulanan, dan label 'January, February', dan seterusnya merujuk pada periode pemakaian listrik yang bersangkutan. Apabila terdapat penggabungan periode penagihan, hal tersebut akan dijelaskan lebih rinci oleh tim Finance sesuai dengan data tagihan Anda.
+
+Tim Finance akan meninjau pertanyaan Anda dan memberikan penjelasan lebih lanjut. Kami mohon kesediaan Anda untuk menunggu informasi berikutnya dari departemen terkait. Apabila Anda memerlukan klarifikasi tambahan, Anda dapat menghubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kesabaran Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+5B62929C-4A37-43A2-9E80-E081EF2AA3B3,Finance,Bukti pembayaran over kuota listrik a.n Helen Makmur kamar [KAMAR_ANONIM],Finance,Electricity Bill,Low,Tagihan Listrik (Over Kuota kWh),0.95,1,"Penghuni mengirimkan bukti pembayaran kelebihan kuota listrik (over quota kWh) dan meminta konfirmasi/tindak lanjut administrasi. Sesuai aturan hard reroute, keluhan terkait tagihan listrik kWh bulanan wajib ditangani Finance (FN) dengan sub-kategori resmi 'Electricity Bill'. Tidak ada indikasi kerusakan fisik (bukan ED) maupun gangguan jaringan (bukan OP). Urgensi Low karena bersifat administratif/konfirmasi pembayaran.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasi dan bukti pembayaran over kuota listrik yang telah Anda kirimkan untuk kamar [KAMAR_ANONIM] a.n. Helen Makmur. Kami mengonfirmasi bahwa laporan Anda telah kami terima dengan baik dan telah diteruskan kepada Departemen Finance untuk ditindaklanjuti.
+
+Sebagai panduan awal, Departemen Finance akan melakukan verifikasi terhadap bukti pembayaran dan data tagihan listrik (over kuota kWh) yang Anda lampirkan. Apabila terdapat kekurangan dokumen atau diperlukan konfirmasi tambahan, tim Finance akan menghubungi Anda melalui kanal komunikasi resmi Binus Square. Kami mohon kesediaan Anda untuk menunggu proses verifikasi ini dan memastikan nomor kontak serta email yang terdaftar tetap aktif.
+
+Kami memahami pentingnya penyelesaian administrasi ini bagi kenyamanan Anda. Oleh karena itu, laporan Anda akan kami pantau hingga proses verifikasi selesai. Jika dalam beberapa hari ke depan Anda belum menerima kabar lanjutan, silakan menghubungi Front Desk Binus Square untuk menanyakan status laporan Anda.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+860DB999-9FE4-426F-85E0-218E2F4E6EFB,Finance,Bukti pembayaran Pelunasan listrik,Finance,Electricity Bill,Low,Bukti Pembayaran Tagihan Listrik,0.92,1,Penghuni mengirimkan bukti pembayaran pelunasan listrik untuk konfirmasi/verifikasi pembayaran tagihan listrik. Ini merupakan urusan administrasi tagihan listrik yang menjadi tanggung jawab Finance (FN) dengan sub-kategori resmi 'Electricity Bill'. Tidak ada indikasi kerusakan fisik (bukan ED) maupun masalah jaringan (bukan OP). Bersifat administratif sehingga urgensi Low.,"Dear Penghuni Binus Square,
+
+Terima kasih atas informasi dan bukti pembayaran pelunasan tagihan listrik yang telah Anda kirimkan. Kami mengonfirmasi bahwa laporan Anda telah kami terima dan telah diteruskan kepada departemen Finance untuk dilakukan verifikasi lebih lanjut.
+
+Tim Finance akan memeriksa bukti pembayaran tersebut dan mencocokkannya dengan catatan tagihan listrik Anda. Apabila diperlukan informasi atau dokumen tambahan, tim kami akan menghubungi Anda melalui kanal komunikasi resmi Binus Square. Kami mohon Anda tetap menyimpan bukti pembayaran ini sampai proses verifikasi selesai.
+
+Terima kasih atas perhatian dan kerja sama Anda. Jika ada pertanyaan lain, silakan menghubungi Front Desk Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+83F426AE-F67C-484D-9E93-E39E16DEAEF7,Marketing,"Halo bapak/ibu selamat pagi, Saya Indra dari kamar [KAMAR_ANONIM] nim [NIM_ANONIM] mau nanya, Bulan ini kan bulan terakhir tinggal di BS berarti pas di form check outnya itu dibuat tanggal 31 atau di tanggal 1 bulan depannya itu pak/bu? Karena sibuk wfh saya baru sempat melapornya ke front office kemarin malam dan katanya disuruh laporin ke border portal karena kebetulan check out di hari minggu. Kira kira gmn ya pak/bu? Makasih",Marketing,Check Out,Medium,Boarder Exit Form (Form Check-Out Boarder Portal),0.93,1,"Penghuni menanyakan tata cara pengisian tanggal pada form check-out (tanggal 31 vs tanggal 1 bulan berikutnya) karena bulan ini merupakan bulan terakhir tinggal di Binus Square dan check-out jatuh pada hari Minggu. Prosedur keluar asrama, pengisian Boarder Exit Form, dan pemeriksaan kamar akhir merupakan ranah Marketing (sub-kategori resmi 'Check Out'). Meskipun disebutkan interaksi dengan front office, permintaan utama adalah kejelasan prosedur check-out, bukan layanan operasional front office. Urgensi Medium karena bersifat administratif dan masih ada waktu sebelum jadwal keluar.","Dear Penghuni Binus Square,
+
+Selamat pagi, Kak Indra. Terima kasih atas informasinya dan kami mengapresiasi kepedulian Kakak dalam memastikan proses check-out berjalan dengan baik.
+
+Kami telah menerima laporan Kakak terkait tata cara pengisian tanggal pada Boarder Exit Form di Boarder Portal, dan laporan ini telah kami teruskan kepada Departemen Marketing yang bertanggung jawab atas prosedur check-out penghuni.
+
+Sebagai panduan awal, untuk pengisian tanggal check-out pada form, mohon disesuaikan dengan tanggal efektif Kakak berhenti menghuni kamar (tanggal terakhir masa tinggal), bukan tanggal 1 bulan berikutnya. Apabila tanggal check-out jatuh pada hari Minggu, Kakak tetap dapat mengisi form sesuai tanggal tersebut dan tim Marketing akan memprosesnya pada hari kerja berikutnya. Kami sarankan Kakak melengkapi pengisian form segera agar proses pemeriksaan kamar dan administrasi akhir dapat dijadwalkan dengan lancar.
+
+Tim Marketing akan menghubungi Kakak kembali melalui kontak yang terdaftar untuk mengonfirmasi detail prosedur dan jadwal pemeriksaan kamar. Apabila ada pertanyaan lain, Kakak dapat menghubungi Front Desk atau membalas pesan ini.
+
+Terima kasih atas kesabaran dan kerja sama Kakak.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+7F9A8C3A-2399-437B-92F5-A1B1E7438239,Marketing,"Selamat siang. Saya mau tanya, kalau mau ambil exit form apakah harus langsung datang ke binus square atau ada alternatif lainnya? Dan kalau sudah mau mengambil barang saya (mengosongkan kamar), apakah pintu kamar [KAMAR_ANONIM] boleh di buka dengan kunci dari binus squarenya dan diambil barangnya sama kakak saya? soalnya saya lupa untuk memberikan kuncinya ke kakak saya yang lagi di jakarta dan saya masih di rumah saya di provinsi Sulut terima kasih",Marketing,Check Out,Medium,Boarder Exit Form & Kunci Kamar,0.93,1,"Penghuni menanyakan prosedur pengambilan Boarder Exit Form (apakah harus datang langsung atau ada alternatif) serta mekanisme pengosongan kamar dan serah terima kunci saat check-out. Permintaan utama berkaitan dengan prosedur keluar asrama (Check Out), yang merupakan ranah Marketing. Pertanyaan soal pembukaan pintu kamar dengan kunci Binus Square dan pengambilan barang oleh kakak hanya merupakan bagian dari proses serah terima kamar saat check-out, bukan keluhan kerusakan fisik (Estate) maupun administrasi tagihan (Finance).","Dear Penghuni Binus Square,
+
+Selamat siang dan terima kasih atas pertanyaan yang telah Anda sampaikan. Kami memahami bahwa Anda saat ini sedang berada di luar Jakarta dan membutuhkan kejelasan mengenai prosedur pengambilan Boarder Exit Form serta proses pengosongan kamar [KAMAR_ANONIM].
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Marketing yang bertanggung jawab atas prosedur check-out dan serah terima kamar. Berikut penjelasan awal yang dapat kami sampaikan:
+
+1. Mengenai Boarder Exit Form, penghuni dapat menghubungi Front Desk Binus Square terlebih dahulu untuk menanyakan alternatif pengambilan form, termasuk kemungkinan pengiriman melalui email atau pengambilan oleh perwakilan dengan surat kuasa. Namun, untuk kepastian dan verifikasi data, kami sarankan Anda berkoordinasi langsung dengan tim Marketing melalui kontak resmi Binus Square.
+
+2. Mengenai pengosongan kamar dan pengambilan barang oleh kakak Anda, pada prinsipnya proses tersebut dapat dilakukan dengan pendampingan staf Binus Square. Pintu kamar dapat dibuka menggunakan kunci cadangan dari pihak Binus Square, dengan catatan kakak Anda membawa kartu identitas serta surat kuasa dari Anda sebagai penghuni. Staf kami akan mendampingi proses pembukaan kamar dan pengambilan barang untuk memastikan keamanan serta kelengkapan serah terima.
+
+Tim Marketing akan segera menghubungi Anda untuk memberikan panduan lebih lanjut dan mengonfirmasi jadwal serta dokumen yang diperlukan. Mohon pastikan nomor kontak Anda aktif agar proses komunikasi berjalan lancar.
+
+Kami mengucapkan terima kasih atas perhatian dan kerja sama Anda. Apabila terdapat pertanyaan lain, jangan ragu untuk menghubungi Front Desk Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+4F9A76FD-3F5D-4B13-AB5D-84DB100C381D,Marketing,"Malam pak/bu , saya mau tanya tentang pembayaran perpanjangan tinggal di binus square , untuk prmbayaranya sistemnya bagaimana ya ?? , dan waktu itu kan saya ada brosurnya yg bayar hanya 18juta tapi di form kenapa masi 22 ya ?? , terima kasih",Marketing,Renewal,Medium,Formulir Perpanjangan Kontrak (Renewal) & Nominal Biaya Sewa,0.86,1,"Penghuni menanyakan prosedur/sistem pembayaran perpanjangan tinggal (renewal) serta mempertanyakan selisih nominal biaya perpanjangan antara brosur (18 juta) dan formulir (22 juta). Permintaan utama adalah informasi seputar proses renewal dan kejelasan tarif perpanjangan kontrak, yang merupakan ranah Marketing (sub-kategori Renewal). Meskipun disinggung soal pembayaran, ini bukan tagihan berjalan/kelebihan kWh atau deposit refund, melainkan pertanyaan tarif & prosedur renewal, sehingga bukan Finance. Urgensi Medium karena bersifat administratif informatif, bukan kerusakan fisik.","Dear Penghuni Binus Square,
+
+Terima kasih atas pertanyaan dan informasi yang telah Anda sampaikan mengenai perpanjangan tinggal (renewal) di Binus Square. Kami memahami bahwa Anda ingin memperoleh kejelasan terkait sistem pembayaran perpanjangan serta selisih nominal biaya antara brosur (Rp18.000.000) dan formulir (Rp22.000.000).
+
+Laporan Anda telah kami terima dan teruskan kepada Departemen Marketing yang bertanggung jawab atas proses perpanjangan kontrak dan informasi tarif sewa. Tim Marketing akan menindaklanjuti pertanyaan Anda, khususnya mengenai:
+1. Prosedur dan sistem pembayaran perpanjangan tinggal;
+2. Penjelasan resmi terkait selisih nominal biaya antara brosur dan formulir perpanjangan.
+
+Untuk mempercepat proses, kami sarankan Anda menyiapkan data pendukung seperti salinan brosur yang Anda terima dan formulir perpanjangan yang Anda miliki, agar Tim Marketing dapat memberikan klarifikasi yang akurat. Apabila diperlukan, Tim Marketing akan menghubungi Anda untuk penjelasan lebih lanjut.
+
+Kami mohon maaf atas ketidaknyamanan yang timbul akibat perbedaan informasi ini. Terima kasih atas perhatian dan kesabaran Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+50E5F7C6-195B-4A1C-9B29-75B36D8A6791,Marketing,"Selamat siang kak, saya alvin sebastian binusian 2023, boarder dengan nomor room [KAMAR_ANONIM]. Saya ingin bertanya kak untuk masa freeze waktu sewa karena pandemi. Saya memilih paket yang 1 tahun di thaun 2019, lalu ternyata di semester 2 pandemi datang sehingga boarder diminta untuk pulang. Saya ingin tahu durasi sewa yang di freeze itu berapa bulan ya kak?",Finance,Room Payment and Due Date,Low,Kontrak Sewa Kamar (Freeze Periode Pandemi),0.72,0,"Pertanyaan bersifat administratif mengenai durasi pembekuan (freeze) masa sewa kamar akibat pandemi pada paket sewa 1 tahun 2019. Ini menyangkut administrasi kontrak & periode sewa/tagihan yang menjadi domain Finance (Room Payment and Due Date). Tidak ada indikasi kerusakan fisik (ED), gangguan internet (OP), maupun perilaku/tata tertib (SO). Karena pesan hanya berisi pertanyaan informasi tanpa keluhan teknis dan tidak menyebutkan pasal handbook yang relevan, confidence berada di tingkat cukup yakin.","Dear Alvin Sebastian,
+
+Selamat siang dan terima kasih atas pertanyaan yang telah Anda sampaikan kepada kami. Kami memahami bahwa Anda ingin memperoleh kejelasan mengenai durasi pembekuan (freeze) masa sewa kamar yang terjadi pada periode pandemi, khususnya terkait paket sewa 1 tahun yang Anda ambil pada tahun 2019.
+
+Kami informasikan bahwa laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Finance sebagai departemen yang berwenang menangani administrasi kontrak sewa, periode sewa, dan penagihan. Tim Finance akan meninjau riwayat kontrak serta data pembekuan masa sewa Anda untuk memastikan perhitungan durasi freeze yang berlaku.
+
+Sebagai panduan awal, mohon kesediaan Anda untuk menyiapkan dokumen pendukung apabila diperlukan, seperti bukti kontrak sewa, bukti pembayaran, atau korespondensi sebelumnya terkait permintaan freeze pada periode pandemi. Tim Finance akan menghubungi Anda melalui email atau nomor telepon yang terdaftar untuk menyampaikan hasil peninjauan. Apabila Anda ingin menindaklanjuti secara langsung, Anda juga dapat menghubungi Front Desk untuk diteruskan ke Departemen Finance pada jam kerja.
+
+Kami mengucapkan terima kasih atas kesabaran dan pengertian Anda. Kami akan berupaya memberikan klarifikasi secepat mungkin sesuai prosedur yang berlaku.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+53D808E7-64D4-49EA-A293-5780E76DB446,Marketing,Voucher MAP untuk pembayaran september-desember sudah bisa diambil?,Finance,Room Payment and Due Date,Low,Voucher MAP (Pembayaran Sewa),0.82,0,"Penghuni menanyakan ketersediaan voucher MAP untuk pembayaran sewa periode September-Desember. Voucher MAP merupakan instrumen administrasi pembayaran biaya sewa kamar, sehingga penanganannya berada di Finance (sub-kategori Room Payment and Due Date). Sifatnya pertanyaan administratif sehingga urgensi Low.","Dear Penghuni Binus Square,
+
+Terima kasih atas pertanyaan yang Anda sampaikan mengenai ketersediaan voucher MAP untuk pembayaran sewa periode September–Desember.
+
+Kami informasikan bahwa laporan/pertanyaan Anda telah kami terima dan telah kami teruskan kepada Departemen Finance untuk ditindaklanjuti. Tim Finance akan melakukan pengecekan terkait jadwal dan ketersediaan voucher MAP untuk periode pembayaran tersebut.
+
+Sebagai panduan awal, Anda dapat menantikan informasi resmi dari Finance mengenai waktu pengambilan voucher. Apabila voucher telah tersedia, Anda dapat mengambilnya di Front Desk dengan membawa kartu identitas penghuni (KTM/kartu hunian) untuk keperluan verifikasi. Kami sarankan Anda juga memantau pengumuman resmi Binus Square agar tidak melewatkan informasi terbaru.
+
+Kami memahami pentingnya kepastian jadwal pembayaran ini bagi Anda. Mohon ditunggu, tim terkait akan segera memberikan informasi lanjutan. Jika Anda memerlukan bantuan lebih lanjut, silakan menghubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+0C66B246-25A6-4CEF-8954-B15ECDAC26FB,Marketing,"Selamat siang pak/bu untuk feedback saya seblumnya abaikan saja. Saya ingin mengambil barang di hari minggu tanggal 13 September, apakah bisa?",Operations,Visitor,Low,Akses Pengambilan Barang / Izin Masuk Penghuni,0.72,0,"Penghuni membatalkan keluhan sebelumnya dan hanya menanyakan apakah boleh mengambil barang pada hari Minggu, 13 September. Ini merupakan pertanyaan administratif terkait izin akses/kunjungan ke area hunian yang menjadi kewenangan Front Office Operations (pengaturan izin masuk/visitor). Tidak ada indikasi kerusakan fisik (ED), tagihan (FN), kontrak/promo (MR), maupun perilaku/tata tertib (SO). Karena pesan singkat dan bersifat pertanyaan izin, confidence berada di tingkat cukup yakin.","Dear Penghuni Binus Square,
+
+Selamat siang. Terima kasih atas informasinya, dan kami menghargai konfirmasi Anda terkait feedback sebelumnya yang telah diabaikan.
+
+Kami telah menerima pertanyaan Anda mengenai rencana pengambilan barang pada hari Minggu, 13 September, dan laporan ini telah kami teruskan kepada Departemen Operations (Front Office) yang bertanggung jawab atas pengaturan izin akses dan kunjungan di area hunian.
+
+Untuk kelancaran proses pengambilan barang, kami sarankan Anda untuk terlebih dahulu menghubungi atau mengunjungi Front Desk guna mengonfirmasi jadwal kedatangan Anda. Mohon membawa kartu identitas penghuni (KTP/KTM) serta kartu hunian saat tiba di lokasi, dan pastikan Anda mengikuti prosedur registrasi tamu yang berlaku. Tim Front Desk akan membantu memverifikasi dan memberikan panduan lebih lanjut pada hari tersebut.
+
+Apabila ada kebutuhan mendesak atau perubahan jadwal, jangan ragu untuk menghubungi Front Desk Binus Square. Kami siap membantu.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+77E2A494-A292-4846-8826-28D4B41E71A6,Marketing,"Siang pak/bu, kemarin saya sudah isi renewal form dan mau bayar yg utk 1 tahun, itu di transfer ke virtual account yg mana ya? Saya coba utk transfer ke virtual account dibawah ini (000602101657051) tetapi katanya nomor yg saya masukkan salah/tidak ada. Saya jg telah menerima pesan 'renewal form submitted' pada boarder portal saya. Terima kasih pak/bu.",Finance,Room Payment and Due Date,Medium,Virtual Account (Pembayaran Sewa/Renewal),0.88,0,"Penghuni sudah menyelesaikan renewal form (proses Marketing), namun permintaan utama dalam pesan ini adalah kejelasan nomor Virtual Account yang benar untuk transfer pembayaran sewa 1 tahun, karena VA 000602101657051 ditolak sistem. Permasalahan pembayaran/tagihan sewa dan Virtual Account merupakan ranah Finance (Room Payment and Due Date). Urgensi Medium karena bersifat administratif pembayaran, bukan kerusakan fisik.","Dear Penghuni,
+
+Terima kasih atas informasinya dan selamat atas pengisian renewal form Anda. Kami memahami kekhawatiran Anda terkait nomor Virtual Account yang tidak dapat digunakan untuk pembayaran sewa 1 tahun.
+
+Laporan Anda telah kami terima dan teruskan ke departemen Finance untuk ditindaklanjuti. Tim Finance akan segera memverifikasi nomor Virtual Account yang benar sesuai dengan data renewal Anda dan akan menghubungi Anda kembali melalui email atau boarder portal dengan informasi nomor VA yang valid beserta batas waktu pembayarannya.
+
+Sebagai panduan awal, mohon untuk tidak melakukan transfer ke nomor Virtual Account yang sebelumnya Anda coba hingga Anda menerima konfirmasi resmi dari Tim Finance. Pastikan juga Anda menyimpan bukti pesan 'renewal form submitted' sebagai referensi.
+
+Kami mohon kesabaran Anda selama proses verifikasi ini. Jika dalam 1x24 jam Anda belum menerima informasi lanjutan, silakan hubungi Front Desk Binus Square untuk eskalasi.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+2C854A6B-8BA0-40CA-83EA-7387C07100E9,Marketing,"saya kemarin check in kembali pada tanggal 28 September 2021, itu berlaku hingga tanggal berapa ya tepatnya?",Marketing,Renewal,Low,Kontrak Sewa Kamar (Masa Berlaku / Tanggal Berakhir),0.82,1,"Penghuni menanyakan tanggal berakhirnya masa berlaku sewa setelah check in kembali pada 28 September 2021. Ini merupakan pertanyaan administratif terkait kontrak/periode sewa kamar, yang menjadi ranah Marketing (sub-kategori Renewal — perpanjangan/periodisasi kontrak hunian). Tidak ada indikasi kerusakan fisik, gangguan internet, maupun tagihan, sehingga bukan ED/OP/FN. Urgensi rendah karena hanya permintaan informasi.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasinya dan selamat datang kembali di Binus Square. Kami telah menerima pertanyaan Anda mengenai masa berlaku kontrak sewa kamar setelah check in kembali pada tanggal 28 September 2021.
+
+Laporan Anda telah kami terima dan teruskan kepada Departemen Marketing yang bertanggung jawab atas pengelolaan kontrak dan periodisasi hunian. Tim Marketing akan segera meninjau data kontrak Anda dan menghubungi Anda kembali melalui email atau telepon terdaftar untuk memberikan informasi resmi mengenai tanggal berakhirnya masa berlaku sewa kamar Anda.
+
+Sebagai panduan awal, mohon pastikan data kontak dan nomor telepon Anda pada sistem kami sudah diperbarui agar tim Marketing dapat menghubungi Anda dengan lancar. Apabila Anda memerlukan dokumen kontrak fisik, Anda dapat menanyakannya langsung kepada tim Marketing saat mereka menghubungi Anda.
+
+Kami mohon maaf atas ketidaknyamanan yang timbul dan menghargai kesabaran Anda. Jika ada pertanyaan lain, jangan ragu untuk menghubungi Front Desk Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+3AD3F139-B70D-4622-970E-626CA1B5315F,Marketing,"selamat malam,saya evita dari room [KAMAR_ANONIM] 16 22 saya ingin melaporkan bahwa ada masalah dengan wastafel di dapur lantai 16 building D karena setiap selesai di gunakan selalu mengeluarkan bunyi yang menganggu dan cukup kencang.saya mohon untuk segera di cek dan di perbaiki.terima kasih",Estate Department,Room Maintenance,Medium,Wastafel (Sink) Dapur,0.93,0,"Keluhan menyangkut kerusakan fisik/komponen plumbing pada wastafel dapur (bunyi menganggu setiap digunakan), yang merupakan ranah pemeliharaan fisik bangunan dan perbaikan perabot/fasilitas gedung di bawah Estate Department (sub-kategori Room Maintenance). Tidak ada indikasi masalah internet, tagihan, atau administrasi sehingga departemen lain tidak relevan. Urgensi Medium karena bersifat gangguan non-darurat (tidak ada kebocoran parah/korsleting) namun mengganggu kenyamanan penghuni lantai 16.","Dear Evita,
+
+Selamat malam dan terima kasih atas laporan yang Anda sampaikan kepada kami.
+
+Kami telah menerima informasi mengenai gangguan bunyi pada wastafel di dapur lantai 16 Building D yang Anda alami. Laporan Anda telah kami terima dan teruskan kepada Estate Department untuk segera dilakukan pemeriksaan dan perbaikan.
+
+Sebagai langkah tindak lanjut, tim teknisi Estate Department akan melakukan pengecekan pada wastafel tersebut. Apabila diperlukan tindakan perbaikan di dalam area dapur, kami mohon kesediaan Anda dan penghuni lantai 16 untuk memberikan akses kepada tim teknisi saat proses pemeriksaan berlangsung. Kami juga menghimbau agar wastafel tidak digunakan sementara waktu hingga proses pengecekan selesai demi kenyamanan dan keselamatan bersama.
+
+Kami memahami bahwa gangguan ini cukup mengganggu kenyamanan Anda, dan kami akan berupaya menindaklanjuti laporan ini secepat mungkin. Apabila terdapat perkembangan lebih lanjut, kami akan menginformasikan kepada Anda.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+E042E0D9-A3E3-4A9C-94D2-ECA4838FC5DA,Marketing,"Selamat siang, saya skolastika ([NIM_ANONIM]) saya cuman mau bertanya aja kenapa WA dari saya belum ada tanggapan yaa?",Operations,Mail and Package,Low,Layanan WhatsApp / Resepsionis Front Office,0.62,0,"Penghuni (Skolastika) menanyakan mengapa pesan WhatsApp yang dikirimnya belum mendapat tanggapan. Ini merupakan keluhan terkait responsivitas layanan komunikasi Front Office/resepsionis, yang berada di bawah tanggung jawab Operations (OP). Tidak ada indikasi kerusakan fisik (ED), masalah tagihan (FN), kontrak/promo (MR), maupun tata tertib (SO). Pesan sangat singkat dan tidak menyebutkan topik spesifik sehingga tingkat keyakinan moderat (0.62). Urgensi rendah karena bersifat pertanyaan administratif/komunikasi.","Dear Skolastika,
+
+Selamat siang dan terima kasih atas pesan yang telah Anda sampaikan kepada kami. Kami memahami kekhawatiran Anda terkait pesan WhatsApp yang belum mendapatkan tanggapan, dan kami mohon maaf atas ketidaknyamanan yang timbul.
+
+Kami informasikan bahwa laporan Anda telah kami terima dan telah diteruskan kepada Departemen Operations (OP) yang bertanggung jawab atas layanan komunikasi dan responsivitas Front Office. Tim kami akan segera meninjau pesan Anda dan memberikan tanggapan dalam waktu sesingkat mungkin pada jam operasional layanan.
+
+Sebagai panduan awal, apabila pesan Anda berkaitan dengan pengambilan paket atau kebutuhan administratif lainnya, Anda dapat langsung menghubungi atau mengunjungi Front Desk Binus Square dengan membawa kartu identitas penghuni untuk mempercepat proses pelayanan. Kami juga mengimbau Anda untuk memastikan nomor WhatsApp yang digunakan telah terdaftar dengan benar pada sistem kami.
+
+Kami menghargai kesabaran Anda dan akan memastikan laporan ini ditindaklanjuti dengan baik. Apabila Anda memerlukan bantuan lebih lanjut, jangan ragu untuk menghubungi Front Desk Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+7B1B071E-56ED-4F2D-8C30-CA8A2CBCC239,Student Support Office,Kamar [KAMAR_ANONIM] suka bawa temen lari di lorong dan tembak senjata mainan padahal sudah jam 12,Student Support Office,Boarder's Behavior,Medium,Perilaku penghuni (berlari di lorong & senjata mainan),0.93,1,"Keluhan berfokus pada perilaku penghuni kamar lain yang membawa teman berlari di lorong dan bermain tembak-tembakan senjata mainan pada tengah malam sehingga mengganggu ketenangan. Ini merupakan pelanggaran ketertiban/perilaku penghuni, bukan kerusakan fasilitas fisik, sehingga ditangani Student Support Office dengan sub-kategori Boarder's Behavior.","Dear Penghuni,
+
+Terima kasih atas informasinya dan kami turut memahami ketidaknyamanan yang Anda alami akibat kebisingan dan aktivitas penghuni lain di lorong asrama pada tengah malam.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Student Support Office (SO) untuk ditindaklanjuti sesuai dengan kebijakan ketertiban dan tata tertib hunian Binus Square. Tim SO akan melakukan penelusuran dan pendekatan kepada penghuni terkait, serta memberikan pembinaan agar kejadian serupa tidak terulang kembali.
+
+Sebagai panduan awal, apabila Anda kembali mengalami atau menyaksikan gangguan serupa, kami mohon agar segera melaporkannya kepada petugas Front Desk yang berjaga 24 jam agar dapat ditangani secara langsung di lokasi. Kami juga mengimbau Anda untuk tetap menjaga ketenangan dan tidak melakukan tindakan yang dapat memicu konflik antarpenghuni.
+
+Kami menghargai kepedulian Anda dalam menjaga kenyamanan bersama. Apabila memerlukan bantuan lebih lanjut, silakan menghubungi Front Desk atau Student Support Office.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+651547A6-4F66-4755-A7B9-AD958ECD13BB,Student Support Office,"Selamat sore, Bu/Pak Saya ingin mengambil barang di binus square apakah harus menggunakan surat antigen? Dan untuk jadwal berkunjung diperkenankan pada hari apa saja? Terima kasih.",Operations,Visitor,Low,Prosedur Kunjungan / Pengambilan Barang (Izin Tamu),0.92,0,"Penghuni menanyakan prosedur dan jadwal kunjungan untuk mengambil barang di Binus Square, termasuk syarat surat antigen. Pertanyaan seputar izin tamu/kunjungan dan prosedur akses masuk merupakan ranah layanan Front Office yang ditangani Operations (sub-kategori Visitor). Tidak ada indikasi kerusakan fisik, tagihan, atau masalah perilaku sehingga departemen lain tidak relevan. Sifatnya administratif/informasional sehingga urgensi Low.","Dear Penghuni Binus Square,
+
+Selamat sore. Terima kasih atas pertanyaan yang telah Anda sampaikan kepada kami.
+
+Kami mengonfirmasi bahwa laporan Anda terkait prosedur kunjungan dan pengambilan barang di Binus Square telah kami terima dan telah kami teruskan kepada departemen Operations (Front Office) untuk ditindaklanjuti.
+
+Sebagai panduan awal, berikut informasi yang dapat kami sampaikan:
+1. Untuk pengambilan barang, penghuni diharapkan membawa kartu identitas (KTM/KTP) dan melapor terlebih dahulu ke Front Desk Binus Square.
+2. Terkait persyaratan surat antigen, ketentuan dapat berubah sewaktu-waktu mengikuti kebijakan yang berlaku. Kami sarankan Anda menghubungi Front Desk secara langsung atau menunggu konfirmasi lanjutan dari tim Operations untuk memastikan persyaratan terkini.
+3. Jadwal berkunjung dan pengambilan barang umumnya dapat dilakukan pada hari kerja sesuai jam operasional Front Desk. Tim Operations akan memberikan informasi lebih rinci mengenai hari dan jam yang diperkenankan.
+
+Tim Operations akan segera menghubungi Anda untuk memberikan penjelasan lebih lanjut. Apabila ada hal lain yang ingin ditanyakan, jangan ragu untuk menghubungi Front Desk Binus Square.
+
+Terima kasih atas perhatian dan kerja samanya.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+3DB86438-96D3-4142-9E8A-E85D302DF37D,Student Support Office,"kucing yang ada di binus square semakin banyak dan banyak juga yang mengganggu saat makan di undermeal maupun didepan meal. boarder pun terbagi menjadi 2 bagian, ada yg suka dan ada yg tidak suka. sebelumnya saya pernah membawa anjing peliharaan saya yang dibawa oleh orang tua saya ke undermeal dan ditegur security, padahal saya sedang menunggu orang tua saya yang ada di toilet. sekarang, kucing berkeliaran di undermeal, poolside dan depan meal. dimana konsistensinya? saya berharap aturan di binus square bisa dibuat konsisten dan tidak melihat faktor alam. terima kasih",Student Support Office,Rules and Regulations,Medium,Kucing Liar (Hewan Berkeliaran di Area Makan),0.82,1,"Permintaan utama penghuni adalah konsistensi penerapan aturan di BINUS Square terkait hewan peliharaan/liar (anjing ditegur security, kucing dibiarkan berkeliaran). Ini merupakan isu tata tertib dan penegakan regulasi asrama, bukan kerusakan fisik (ED) maupun layanan operasional (OP). Karena menyangkut perilaku/aturan penghuni dan konsistensi kebijakan, routing diarahkan ke Student Support Office dengan sub-kategori 'Rules and Regulations'. Urgensi Medium karena bersifat keluhan kebijakan dan gangguan kenyamanan, bukan darurat.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasi dan masukan yang telah Anda sampaikan kepada kami. Kami memahami kekhawatiran Anda terkait keberadaan kucing liar yang berkeliaran di area Undermeal, Poolside, dan depan Meal, serta harapan Anda akan konsistensi penerapan aturan di Binus Square, khususnya terkait hewan peliharaan dan hewan liar.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Student Support Office (SO) sebagai departemen yang bertanggung jawab atas tata tertib dan konsistensi kebijakan hunian. Masukan Anda mengenai perbedaan perlakuan antara anjing peliharaan dan kucing liar akan menjadi bahan evaluasi internal kami dalam meninjau dan menegaskan kembali aturan yang berlaku di lingkungan Binus Square.
+
+Sebagai langkah tindak lanjut, tim Student Support Office akan meninjau kebijakan terkait hewan di area hunian dan berkoordinasi dengan pihak terkait untuk memastikan penerapan aturan yang konsisten dan adil bagi seluruh penghuni. Kami juga mengimbau Anda dan seluruh penghuni untuk turut serta menjaga kebersihan dan kenyamanan area makan bersama, serta melaporkan ke Front Desk apabila menemukan hewan liar yang mengganggu di area tersebut agar dapat ditindaklanjuti dengan cepat.
+
+Kami menghargai kepedulian Anda terhadap kenyamanan bersama dan mohon maaf atas ketidaknyamanan yang terjadi. Apabila Anda memiliki pertanyaan lebih lanjut, silakan menghubungi Front Desk atau Student Support Office.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+B137A06E-4A97-4AE2-89A6-2E7CE7556875,Student Support Office,Bahkan sampai jam 04.40 mereka masih ribut banget,Student Support Office,Boarder's Behavior,High,Kebisingan / Keributan Penghuni,0.92,1,"Laporan berisi gangguan kebisingan/keributan penghuni lain yang berlangsung hingga pukul 04.40 dini hari. Ini merupakan persoalan perilaku penghuni (Boarder's Behavior) yang menjadi ranah Student Support Office, bukan kerusakan fisik. Urgensi High karena terjadi pada jam istirahat malam dan sangat mengganggu, meski lokasi kamar/asrama tidak disebutkan.","Dear Penghuni,
+
+Terima kasih atas informasinya. Kami turut memahami ketidaknyamanan yang Anda alami akibat kebisingan hingga pukul 04.40 dini hari. Laporan Anda telah kami terima dan teruskan kepada Student Support Office (SO) untuk ditindaklanjuti.
+
+Tim SO akan melakukan pengecekan serta koordinasi dengan pihak terkait, termasuk petugas keamanan/Front Desk bila diperlukan, guna menangani gangguan perilaku penghuni tersebut. Apabila Anda mengetahui lokasi atau nomor kamar sumber suara, mohon informasikan kepada kami agar proses penelusuran dapat lebih cepat dilakukan. Jika kejadian serupa terulang dan bersifat mendesak, Anda dapat segera menghubungi Front Desk atau petugas keamanan agar dapat ditindaklanjuti secara langsung.
+
+Kami menghargai perhatian Anda dan akan berupaya menjaga kenyamanan lingkungan hunian bersama.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+7B2F0AB8-10DC-436F-B1E5-43E80B541301,Student Support Office,"Dear PDC, Terima kasih sebelumnya atas service dan fasilitas yang diberikan kepada kami sebagai boarder. Tapi dengan feedback ini juga, saya ingin memberikan feedback mengenai ""Penyitaan barang"" yang dilakukan entah berapa lama sekali yang pastinya tanpa pemberitahuan. Dengan topik ini juga saya ingin menyampaikan alngkah baiknya jika penyitaan di lakukan dengan period yang sudah di tentukan dan ditetapkan. Jujur saja, saya sendiri tidak nyaman dengan adanya penyitaan barang yang bersifat dadakan (of course) dengan rentang waktu yang tidak bisa dipastikan. Selain itu, barang yang disita akan selalu berakhir menjadi barang yang di jual oleh pihak BINUS Square kepada boarder baru/lama. Pernah tidak terpikirkan bagaimana kita sebagai boarder akan menanggapi hal ini 'JIKA' dan hanya 'JIKA' barang yang kalian sita itu di waktu yang tidak tepat saja. Apa yang disalahkan? Boarder yang menaruhnya di pantry juga yang disalahkan. Lalu bagaimana dengan barang-barang yang sudah berdebu dan ditinggal lebih dari 3 bulan, tidak akan disita jika tidak ada penyidakaan ini, tidak ada yang salah juga. Jadi mohon perbaikan dan penanggungjawaban atas feedback saya ini. Saya sebagai boarder tidak akan memberikan feedback seperti ini jika saya merasa nyaman dan fasilitas yang dipakai sesuai dengan yang terbayarkan. Ini juga merupakan tanda bahwa mahasiswa/i sudah mulai kritis akan sekitarnya bukan? Jika saya berani menaruh di pantry, maka saya juga pastinya bertanggungjawab atas kebersihannya dari barang saya dengan pantrynya sendiri. Tidak bisa kalian generalkan semua barang yang kotor artinya tidak akan kami bersihkan dan harus kalian sita dan jual kembali untuk kepentingan apa kami juga tidak tau. Semoga mendapat poin yang ingin saya katakan. Jika tidak jelas, silahkan menghubungi saya. Terima kasih.",Student Support Office,Rules and Regulations,Medium,Barang Pribadi di Pantry (Penyitaan Barang),0.9,1,"Keluhan berfokus pada kebijakan penyitaan barang di pantry yang dilakukan tanpa pemberitahuan, jadwal penyitaan yang tidak pasti, serta keberatan atas praktik penjualan kembali barang sitaan. Ini merupakan isu tata tertib asrama dan penerapan sanksi (Pasal 3.7 Cooking & Pasal 3.21 Accumulation of Violations), bukan kerusakan fasilitas fisik, gangguan internet, atau administrasi tagihan. Karena itu penanganan tepat berada di Student Support Office (SO) pada sub-kategori Rules and Regulations. Urgensi Medium karena bersifat kebijakan/keberatan prosedural, bukan keadaan darurat fisik.","Dear Penghuni Binus Square,
+
+Terima kasih atas informasi dan feedback yang telah Anda sampaikan kepada kami. Kami sangat menghargai kepedulian Anda terhadap kebijakan dan fasilitas yang berlaku di Binus Square, serta memahami kekhawatiran yang Anda rasakan terkait praktik penyitaan barang di area pantry.
+
+Kami ingin mengonfirmasi bahwa laporan Anda telah kami terima dan telah kami teruskan kepada Student Support Office (SO) sebagai departemen yang bertanggung jawab atas tata tertib dan penerapan kebijakan hunian, termasuk prosedur penyitaan barang. Tim SO akan meninjau kembali masukan Anda, khususnya mengenai ketentuan jadwal penyitaan yang lebih pasti, mekanisme pemberitahuan sebelumnya, serta penanganan barang sitaan.
+
+Sebagai langkah tindak lanjut, tim SO akan melakukan evaluasi internal terhadap prosedur yang berlaku dan akan menghubungi Anda apabila diperlukan klarifikasi lebih lanjut terkait detail feedback yang Anda sampaikan. Kami juga mengimbau Anda untuk tetap memastikan barang pribadi di area pantry tertata rapi dan sesuai dengan ketentuan yang berlaku selama proses peninjauan berlangsung.
+
+Kami berterima kasih atas kesabaran dan pengertian Anda. Masukan seperti ini sangat berarti bagi kami dalam upaya perbaikan layanan dan kebijakan hunian ke depan.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+2E1BF61A-6ACB-4A23-AF64-8402615FAF36,Student Support Office,"Kak, mohon bantuannya untuk daerah smoking area juga mendapat jam malam karena saya yang lantai 7 sampai jam 12 malam saja masih tidak bisa tidur karena suara teriakan dari orang-orang di smoking area, terima kasih",Student Support Office,Boarder's Behavior,Medium,Smoking Area (Courtyard),0.88,1,"Keluhan berfokus pada perilaku penghuni lain yang berteriak di smoking area hingga tengah malam sehingga mengganggu ketenangan/tidur penghuni lantai 7. Permintaan utama adalah penegakan ketertiban dan pengaturan jam malam di area tersebut, yang merupakan ranah pembinaan perilaku penghuni dan penegakan tata tertib asrama (Student Support Office). Meski disinggung soal jam operasional courtyard (06.00-24.00), inti masalahnya adalah gangguan perilaku/kebisingan, bukan kerusakan fasilitas fisik (ED) maupun layanan operasional (OP).","Dear Penghuni Binus Square,
+
+Terima kasih atas informasi dan laporan yang telah Anda sampaikan kepada kami. Kami memahami ketidaknyamanan yang Anda alami, khususnya sebagai penghuni lantai 7 yang terganggu oleh suara teriakan dari smoking area hingga tengah malam. Kami turut prihatin atas situasi ini dan memastikan laporan Anda telah kami terima dengan baik.
+
+Laporan Anda telah kami teruskan kepada Student Support Office (SO) selaku departemen yang bertanggung jawab dalam pembinaan perilaku penghuni dan penegakan tata tertib asrama. Tim SO akan menindaklanjuti dengan melakukan peninjauan serta penertiban di area smoking area, termasuk penegakan aturan jam operasional dan ketertiban penghuni agar tidak mengganggu ketenangan penghuni lain, terutama pada malam hari.
+
+Sebagai panduan awal, kami mengimbau Anda untuk tetap mencatat waktu dan lokasi kejadian apabila gangguan serupa kembali terjadi, sehingga dapat kami jadikan dasar penindakan lebih lanjut. Anda juga dapat menghubungi Front Desk atau petugas jaga pada malam hari untuk pelaporan langsung agar dapat ditangani secara cepat.
+
+Kami menghargai kepedulian Anda terhadap kenyamanan bersama. Apabila terdapat hal lain yang perlu kami bantu, jangan ragu untuk menghubungi kami kembali.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+AC5FE793-F922-4047-9B5A-F5B38C4601B7,Student Support Office,"Saat ini sudah pukul 1.30 namun saya tidak bisa tidur karna sangat terganggu dengan kamar [KAMAR_ANONIM] saya yg masih bermain gitar dan bernyanyi, jujur saya sudah sangat sabar dari awal saya tinggal dikamar [KAMAR_ANONIM] dan sangat terganggu hampir setiap hari dia melakukan hal tsb dimalam hari. Kira2 bisakah kalo kamar [KAMAR_ANONIM] dipindahkan aja? Karna ketenangan saya benar2 terganggu, terimakasih",Student Support Office,Boarder's Behavior,High,Kebisingan penghuni kamar lain (bermain gitar dan bernyanyi),0.88,1,"Keluhan utama adalah gangguan ketenangan akibat perilaku penghuni kamar lain yang bermain gitar dan bernyanyi pada pukul 01.30 dini hari secara berulang hampir setiap malam. Ini merupakan isu perilaku penghuni (Boarder's Behavior) yang menjadi ranah Student Support Office (SO) untuk penanganan konflik antar-penghuni dan penegakan ketertiban. Permintaan pemindahan kamar hanya merupakan usulan solusi sekunder, bukan permintaan utama, sehingga tidak diarahkan ke Operations (Room Change). Urgensi High karena mengganggu waktu istirahat malam dan berlangsung berulang.","Dear Penghuni,
+
+Terima kasih atas informasi dan laporan yang telah Anda sampaikan kepada kami. Kami memahami bahwa situasi yang Anda alami, yaitu gangguan ketenangan akibat aktivitas penghuni kamar lain yang bermain gitar dan bernyanyi pada malam hari, sangat mengganggu waktu istirahat Anda. Kami turut prihatin dan memohon maaf atas ketidaknyamanan yang timbul.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Student Support Office (SO) untuk ditindaklanjuti. Tim SO akan melakukan pengecekan dan pendekatan kepada penghuni terkait, serta menegakkan ketertiban sesuai dengan peraturan hunian yang berlaku. Kami juga akan mencatat permintaan Anda mengenai kemungkinan pemindahan kamar sebagai bahan pertimbangan lebih lanjut.
+
+Mohon kesediaan Anda untuk menunggu proses tindak lanjut dari tim SO. Apabila situasi serupa kembali terjadi, Anda dapat menghubungi Front Desk atau tim SO agar dapat segera ditangani.
+
+Terima kasih atas kesabaran dan pengertiannya. Kami berkomitmen untuk menjaga kenyamanan dan ketenangan seluruh penghuni Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+470D272C-FE3C-416C-A63D-9B40C853FD34,Student Support Office,"Kamar [KAMAR_ANONIM], sangat berisik hingga menngganggu kamar [KAMAR_ANONIM] yang ada di sekitarnya. terkadang membuka film atau lagu dengan volume yang besar , terkadang suka teriak"" hingga sangat mengganggu",Student Support Office,Boarder's Behavior,Medium,Kebisingan Penghuni (Volume Film/Musik & Teriakan),0.95,1,Keluhan berfokus pada perilaku penghuni kamar lain yang membuat kebisingan (memutar film/musik dengan volume besar dan teriak-teriak) sehingga mengganggu kamar sekitar. Ini merupakan ranah Student Support Office pada sub-kategori Boarder's Behavior (perilaku penghuni & gangguan ketenangan). Tidak ada indikasi kerusakan fisik fasilitas (bukan ED) maupun masalah layanan teknis (bukan OP). Urgensi Medium karena mengganggu kenyamanan namun tidak berbahaya.,"Dear Penghuni,
+
+Terima kasih atas informasi dan laporan yang telah Anda sampaikan kepada kami. Kami memahami bahwa kebisingan yang berasal dari kamar [KAMAR_ANONIM]—baik berupa pemutaran film/musik dengan volume besar maupun teriakan—telah mengganggu ketenangan dan kenyamanan Anda di kamar [KAMAR_ANONIM] serta kamar-kamar di sekitarnya.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Student Support Office (SO) untuk ditindaklanjuti. Tim SO akan melakukan penelusuran dan pendekatan kepada penghuni yang bersangkutan sesuai dengan prosedur dan tata tertib hunian Binus Square, termasuk memberikan pembinaan agar tidak mengulangi perilaku yang mengganggu ketenangan penghuni lain.
+
+Sebagai panduan awal, apabila kebisingan kembali terjadi, Anda dapat mencatat waktu kejadian dan segera menghubungi Front Desk atau Student Support Office agar dapat ditindaklanjuti secara langsung. Kami juga mengimbau Anda untuk tetap menjaga komunikasi yang baik dan tidak menyelesaikan permasalahan ini secara langsung tanpa pendampingan staf, demi kenyamanan dan keamanan bersama.
+
+Kami mohon maaf atas ketidaknyamanan yang Anda alami. Kami akan berupaya menindaklanjuti laporan ini dengan sebaik-baiknya. Apabila Anda memerlukan bantuan lebih lanjut, jangan ragu untuk menghubungi kami.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+FA799C0D-C7C5-42A6-86BB-CC2267FE1B5F,Student Support Office,"Selamat malam, saya ingin bertanya apakah jika wifi saya belum bisa digunakan karena saya belum mengikuti orientasi? saya sudah mengikuti 2 orientasi namun saya tidak mengerti bagaimana mengikuti orientasi yang lainnya. Terima kasih sebelumnya.",Operations,Internet,Medium,WiFi / Jaringan Internet (aktivasi & orientasi penggunaan),0.9,0,"Penghuni melaporkan WiFi belum dapat digunakan dan mengaitkannya dengan kewajiban mengikuti orientasi; ia sudah mengikuti 2 orientasi namun tidak memahami cara mengikuti orientasi berikutnya. Sesuai aturan koreksi mutlak, seluruh keluhan terkait jaringan internet/WiFi (termasuk aktivasi akun dan prosedur orientasi penggunaan) menjadi tanggung jawab Operations (OP) dengan sub-kategori resmi 'Internet'. Urgensi Medium karena bersifat kendala akses layanan, bukan kerusakan fisik atau bahaya.","Dear Penghuni Binus Square,
+
+Selamat malam dan terima kasih atas informasi yang telah Anda sampaikan. Kami memahami kendala yang Anda alami terkait penggunaan WiFi di kamar, khususnya mengenai proses orientasi yang perlu diikuti untuk aktivasi layanan tersebut.
+
+Laporan Anda telah kami terima dan telah kami teruskan kepada Departemen Operations (OP) untuk ditindaklanjuti. Tim Operations akan meninjau status keikutsertaan orientasi Anda dan memberikan panduan lanjutan mengenai cara mengikuti orientasi yang tersisa agar akses WiFi Anda dapat segera diaktifkan.
+
+Sebagai panduan awal, mohon pastikan Anda telah melengkapi data keikutsertaan orientasi yang tercatat pada sistem kami. Apabila diperlukan, tim Operations akan menghubungi Anda melalui kontak yang terdaftar untuk memberikan informasi jadwal orientasi berikutnya atau langkah penyelesaian lebih lanjut. Kami mohon kesediaan Anda untuk menunggu proses tindak lanjut ini.
+
+Kami menyampaikan permohonan maaf atas ketidaknyamanan yang terjadi. Apabila Anda memiliki pertanyaan tambahan, silakan menghubungi Front Desk Binus Square.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,
+21292948-AF96-45FB-9E39-CD562E875578,Student Support Office,"Selamat malam kak, saya berprofesi sebagi atlit wushu, jadi saya ingin meminta ijin untuk bisa membawa senjata berupa jian (pedang) untuk keperluan latihan dan pertandingan saya nanti. Bolehkah saya membawanya ?",Student Support Office,Rules and Regulations,Low,Izin Membawa Barang Pribadi (Senjata Jian/Pedang Latihan),0.9,1,"Penghuni meminta izin/persetujuan membawa barang berpotensi berisiko (jian/pedang) ke dalam asrama. Ini merupakan pertanyaan administratif terkait tata tertib dan regulasi hunian (barang yang diizinkan/dilarang dibawa), sehingga menjadi kewenangan Student Support Office pada sub-kategori Rules and Regulations. Tidak ada indikasi kerusakan fasilitas, gangguan jaringan, maupun transaksi keuangan. Urgensi rendah karena bersifat permohonan izin/pertanyaan kebijakan, bukan keadaan darurat.","Dear Penghuni Binus Square,
+
+Selamat malam dan terima kasih atas pertanyaan yang Anda sampaikan. Kami mengapresiasi keterbukaan Anda dalam menginformasikan kebutuhan ini terlebih dahulu kepada pihak pengelola.
+
+Kami telah menerima dan mencatat permohonan Anda terkait izin membawa senjata latihan berupa jian (pedang) untuk keperluan latihan dan pertandingan wushu. Laporan Anda telah kami teruskan kepada Student Support Office (SO) selaku departemen yang berwenang menangani pertanyaan terkait tata tertib dan regulasi hunian, termasuk ketentuan barang pribadi yang diperbolehkan dibawa ke dalam asrama.
+
+Sebagai panduan awal, mohon untuk sementara waktu tidak membawa jian (pedang) ke dalam area Binus Square hingga Anda menerima konfirmasi resmi dari Student Support Office. Tim SO akan meninjau permohonan Anda berdasarkan kebijakan yang berlaku dan akan menghubungi Anda kembali untuk menyampaikan keputusan serta persyaratan yang perlu dipenuhi, misalnya kelengkapan surat keterangan dari klub atau pelatih, serta ketentuan penyimpanan yang aman selama berada di asrama.
+
+Kami memahami bahwa kebutuhan ini penting bagi latihan dan pertandingan Anda. Oleh karena itu, mohon kesabaran Anda menunggu proses peninjauan. Apabila Anda memerlukan informasi tambahan, silakan menghubungi Front Desk atau Student Support Office.
+
+Terima kasih atas perhatian dan kerja sama Anda.
+
+Salam,
+Tim Manajemen Binus Square",,,,,,,,,

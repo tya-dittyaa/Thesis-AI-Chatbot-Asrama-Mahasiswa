@@ -8,7 +8,7 @@ Penelitian ini dirancang menggunakan pendekatan eksperimental komputasi empiris 
                                │
                                ▼
 [ TAHAP 2: STERILISASI LABEL NOISE & PEMBAGIAN BENCHMARK SEIMBANG ]
-  ├── Train Pool (N = 29.814 tiket) ───────────────┐
+  ├── Train Pool (N = 29.164 tiket) ───────────────┐
   └── Golden Benchmark (N = 500 tiket steril) ────┼───────────────────────────┐
                                │                  │                           │
                                ▼                  ▼                           │
@@ -81,7 +81,7 @@ Dataset ini diisolasi ketat sebagai *Held-Out Unseen Test Set* (tidak pernah dil
 Dokumen resmi *Binus Square Boarder Handbook 2025–2026* memuat 40+ halaman regulasi tata tertib, prosedur check-in/out, kuota listrik kamar, dan ketentuan pemeliharaan fisik:
 1. **Segmentasi Semantik (*Chunking*):** Teks diekstraksi dan dipecah berdasarkan batas pasal alami, menghasilkan **46 chunk semantik**.
 2. **Mesin Pengindeksan & Pencarian (*HandbookRetriever*):** Setiap chunk ditransformasikan menjadi representasi vektor bobot kata *TF-IDF* dengan rentang $N$-gram $(1,2)$.
-3. **Pencarian Relevansi (*Cosine Similarity*):** Ketika keluhan masuk, sistem menghitung kedekatan sudut kosinus antara teks keluhan dan vektor dokumen, mengembalikan $Top-K = 2$ potongan pasal paling relevan dengan skor relevansi di atas ambang batas 0.01.
+3. **Pencarian Relevansi (*Cosine Similarity*):** Ketika keluhan masuk, sistem menghitung kedekatan sudut kosinus antara teks keluhan dan vektor dokumen, mengembalikan $Top-K = 2$ potongan pasal paling relevan dengan ambang batas kemiripan $\tau \ge 0.08$ untuk menekan *retrieval noise*.
 
 ---
 
@@ -96,16 +96,16 @@ Penelitian membangun dan menguji 4 skenario sistem triase:
 
 ### 3.5.2. Skenario 2: Monolithic Single-Agent LLM (Zero-Shot)
 * **Tujuan:** Menguji batas pengetahuan dasar (*prior world knowledge*) model fondasi tanpa regulasi handbook.
-* **Arsitektur:** Model Google Gemini 2.5 Flash yang dipandu 1 prompt sistem tunggal. Prompt memuat taksonomi 5 departemen dan meminta keluaran JSON terstruktur dalam satu panggilan API tunggal.
+* **Arsitektur & Generalisasi Lintas Model:** Untuk membuktikan bahwa temuan arsitektural tidak bergantung pada satu keluarga model semata, seluruh skenario LLM (S2, S3, S4) dievaluasi secara identik pada **dua keluarga model berbeda** melalui gateway kompatibel OpenAI (*ClarioHub*): **`gemini-3.7-flash`** (model utama) dan **`deepseek-v4-flash`** (model pembanding lintas keluarga). Untuk menjamin perbandingan adil tanpa kebocoran label (*zero label leakage*), field portal (`InitialDepartmentName` dan `SubjectCategory`) tidak pernah dikirim ke LLM; seluruh skenario LLM (S2, S3, dan Agen 2 pada S4) menggunakan direktori taksonomi resmi 26 sub-kategori (`MsFeedbackSubject`) dan aturan konten yang identik, serta menghasilkan output JSON terstruktur beserta `confidence_score`.
 
 ### 3.5.3. Skenario 3: Single-Agent LLM + RAG Handbook (Ablation Control)
-* **Tujuan:** Mengontrol variabel RAG secara adil (*Fair Ablation Study*) untuk membuktikan apakah peningkatan akurasi murni disebabkan oleh RAG atau struktur Multi-Agent.
-* **Arsitektur:** Model Gemini 2.5 Flash monolitik yang disuntikkan potongan pasal regulasi handbook teratas hasil pencarian *HandbookRetriever* langsung pada konteks prompt masukannya.
+* **Tujuan:** Mengontrol variabel RAG secara adil (*Fair Ablation Study*) untuk membuktikan apakah perubahan performa murni disebabkan oleh RAG atau struktur Multi-Agent.
+* **Arsitektur:** Model monolitik (`gemini-3.7-flash` dan `deepseek-v4-flash`) yang disuntikkan potongan pasal regulasi handbook teratas ($\tau \ge 0.08$) hasil pencarian *HandbookRetriever* langsung pada konteks prompt masukannya.
 
 ### 3.5.4. Skenario 4: Modular Chained Multi-Agent System (Proposed MAS)
-* **Tujuan:** Sistem utama yang diusulkan, menerapkan dekomposisi peran menjadi 3 agen spesialis berbasis prinsip *Separation of Concerns*:
-  1. **Agen 1 (Receptionist & Policy Retriever):** Menerima pesan teks informal mahasiswa, menarik 2 pasal handbook terkait via *HandbookRetriever*, dan menyusun ringkasan konteks keluhan.
-  2. **Agen 2 (Triage Specialist via Native Function Calling):** Menerima ringkasan Agen 1, lalu secara native mengeksekusi fungsi `route_and_classify_complaint(...)` untuk memproduksi parameter terstruktur.
+* **Tujuan:** Sistem utama yang diusulkan, menerapkan dekomposisi peran menjadi 3 agen spesialis berbasis prinsip *Separation of Concerns* pada kedua model fondasi (`gemini-3.7-flash` dan `deepseek-v4-flash`):
+  1. **Agen 1 (Receptionist & Policy Distiller):** Menerima pesan teks informal mahasiswa, menarik hingga 2 pasal handbook relevan ($\tau \ge 0.08$) via *HandbookRetriever*, lalu menyaring inti kebijakan (`extracted_handbook_policy`) beserta ringkasan konteks keluhan.
+  2. **Agen 2 (Triage Specialist via Native Function Calling):** Menerima ringkasan keluhan dan `extracted_handbook_policy` dari Agen 1, lalu secara native mengeksekusi fungsi `route_and_classify_complaint(...)` untuk memproduksi parameter terstruktur dan `confidence_score`.
   3. **Agen 3 (Empathetic Staff Response Generator):** Menerima payload Agen 2 dan menyusun draf balasan resmi berempati (*Service Acknowledgment & SLA Expectation Setting*) kepada mahasiswa tanpa berhalusinasi atas data saldo/database.
 
 ---
@@ -159,15 +159,20 @@ Untuk setiap kelas departemen $k \in \{\text{ED}, \text{OP}, \text{FN}, \text{MR
 5. **Akurasi Agregat ($Accuracy$):**
    $$Accuracy = \frac{\sum_{k=1}^K TP_k}{N} \times 100\% \quad (N=500)$$
 6. **Confusion Matrix Heatmap (5 $\times$ 5):** Memvisualisasikan matriks kontingensi prediksi terhadap *ground truth*.
+7. **Uji Signifikansi Statistik & Interval Kepercayaan:**
+   * **Exact Two-Sided McNemar's Test:** Menguji signifikansi perbedaan kebenaran klasifikasi berpasangan antar-skenario pada tiket yang sama ($\alpha = 0.05$), baik secara agregat maupun per departemen.
+   * **95% Percentile Bootstrap Confidence Interval ($B = 2.000$, `seed = 42`):** Mengukur rentang ketidakpastian estimasi *Overall Accuracy* dan *Macro-F1* pada benchmark $N = 500$.
 
 ### 3.8.2. Metrik Efisiensi & Keandalan Rekayasa
-1. **Validitas Skema JSON:** Rasio payload yang lolos validasi tanpa galat sintaksis.
-2. **Rata-rata Latensi per Tiket:** Waktu respon sistem dalam satuan detik.
-3. **Konsumsi Token Rata-rata:** Total token masukan dan keluaran per tiket.
-4. **Estimasi Biaya Operasional:** Biaya inferensi per 500 tiket berdasarkan tarif resmi API Gemini.
+1. **Validitas Skema JSON / Native Tool Call:** Rasio payload yang lolos validasi skema tanpa galat sintaksis.
+2. **Rata-rata Latensi per Tiket:** Waktu respon sistem dalam satuan detik (pada arsitektur Hybrid, tiket yang dieskalasi dihitung sebagai penjumlahan latensi Tier-1 dan Tier-2).
+3. **Konsumsi Token Rata-rata:** Total token masukan dan keluaran per tiket (pada arsitektur Hybrid, tiket yang dieskalasi dihitung sebagai penjumlahan token Tier-1 dan Tier-2).
+4. **Kalibrasi Skor Keyakinan (*Confidence Calibration*) & Pemilihan Threshold Hybrid pada *Dev Set* Terpisah:** Membandingkan rata-rata `ConfidenceScore` pada prediksi benar vs salah ($\Delta$) serta mengkalibrasi mode gerbang dan ambang batas eskalasi $\theta \in [0.70, 1.00]$ pada ***validation/dev set* terpisah ($N = 50$ tiket berimbang dari `train_pool.csv`, `seed = 123`)** yang sepenuhnya terisolasi dari *Golden Benchmark* $N=500$, guna mencegah bias *test-set tuning*.
 
-### 3.8.3. Analisis Propagasi Kesalahan (*Error Cascade Analysis*)
-Khusus pada arsitektur Skenario 4 (MAS), setiap tiket yang mengalami kegagalan klasifikasi dilacak titik putusnya:
-* **Retrieval Error (Agen 1):** RAG menarik potongan pasal yang tidak relevan.
-* **Reasoning/Schema Error (Agen 2):** RAG sudah benar, namun model salah memetakan parameter function calling.
-* **Drafting Hallucination (Agen 3):** Agen 3 menjanjikan tindakan di luar SOP akibat salah menafsirkan status tiket.
+### 3.8.3. Analisis Propagasi Kesalahan (*Error Cascade Analysis*) & Evaluasi Agen 3
+Khusus pada arsitektur Skenario 4 (MAS), setiap tiket yang salah diklasifikasikan dibandingkan secara berpasangan terhadap Skenario 2 dan Skenario 3 untuk mengisolasi sumber galat ke dalam tiga kategori:
+* **Intrinsic Borderline Domain Ambiguity:** Seluruh skenario LLM (S2, S3, S4) sama-sama salah akibat keluhan majemuk (*multi-intent*) lintas departemen.
+* **Agent Chaining / Summarization Loss:** Skenario 3 benar namun Skenario 4 salah, menandakan reduksi nuansa saat Agen 1 meringkas teks untuk Agen 2.
+* **Retrieval Context Noise:** Skenario 2 (tanpa RAG) benar namun Skenario 3 dan 4 (dengan RAG) salah akibat interferensi pasal handbook.
+
+Selain itu, untuk mengevaluasi kualitas ekstraksi entitas (`UrgencyLevel`, `FacilityItem`) dan draf balasan empatik Agen 3 secara kuantitatif pada sampel terstratifikasi **$N = 50$ tiket** (10 tiket per departemen, `random_state = 42`), dilakukan **Automated LLM-as-a-Judge Audit** (4 dimensi: ketepatan entitas, kewajaran urgensi, empati skala 1–5, dan ketiadaan halusinasi) serta disediakan lembar rubrik penilaian 2 annotator independen untuk verifikasi *Cohen's Kappa*.

@@ -202,7 +202,7 @@ def main():
     if not is_clario:
         key_manager = ApiKeyManager(env_path=str(env_path), min_interval_per_key=4.15)
 
-    data_path = base_dir.parent / "02_data_splitting" / "data" / "test_golden_benchmark_500.csv"
+    data_path = base_dir.parent / "02_data_splitting" / "data" / "test_golden_benchmark_1000.csv"
     df = pd.read_csv(data_path)
 
     chunks_path = base_dir.parent / "03_handbook_rag_prep" / "data" / "handbook_chunks.json"
@@ -305,7 +305,7 @@ def main():
         for fut in tqdm(as_completed(futures), total=len(futures), desc="Evaluating Skenario 3 (Single+RAG)"):
             fut.result()
 
-    # Urutkan sesuai urutan asli test_golden_benchmark_500.csv
+    # Urutkan sesuai urutan asli test_golden_benchmark_1000.csv
     order_map = {str(tid): i for i, tid in enumerate(df_eval["FeedbackHeaderID"])}
     results.sort(key=lambda r: order_map.get(str(r["FeedbackHeaderID"]), 999999))
 

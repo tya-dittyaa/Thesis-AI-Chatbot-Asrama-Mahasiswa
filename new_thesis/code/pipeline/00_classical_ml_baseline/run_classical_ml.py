@@ -1,7 +1,7 @@
 """
 Pipeline Skenario 1: Classical Supervised Machine Learning Baseline (TF-IDF + Logistic Regression)
 Melatih TF-IDF Vectorizer (ngram 1-2, max_features=10000) + Logistic Regression pada train_pool.csv (29.814 tiket)
-dan mengevaluasi pada Golden Benchmark (test_golden_benchmark_500.csv, N=500).
+dan mengevaluasi pada Golden Benchmark (test_golden_benchmark_1000.csv, N=500).
 """
 
 import time
@@ -31,7 +31,7 @@ def main():
     split_dir = pipeline_dir / "02_data_splitting" / "data"
 
     train_path = split_dir / "train_pool.csv"
-    test_path = split_dir / "test_golden_benchmark_500.csv"
+    test_path = split_dir / "test_golden_benchmark_1000.csv"
 
     assert train_path.exists(), f"Train pool tidak ditemukan: {train_path}"
     assert test_path.exists(), f"Test benchmark tidak ditemukan: {test_path}"
@@ -94,7 +94,7 @@ def main():
         })
 
     df_final = pd.DataFrame(results)
-    assert len(df_final) == 500, f"Jumlah hasil harus 500, ditemukan {len(df_final)}"
+    assert len(df_final) == len(df_test), f"Jumlah hasil harus {len(df_test)}, ditemukan {len(df_final)}"
 
     results_dir = base_dir / "results"
     results_dir.mkdir(parents=True, exist_ok=True)

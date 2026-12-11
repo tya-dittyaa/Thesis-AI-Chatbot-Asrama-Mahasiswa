@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-11T01:37:10.273214",
+  "model": "clario/deepseek-v4-flash",
+  "dev_n": 50,
+  "per_dept": 10,
+  "seed": 123,
+  "dev_s2_accuracy": 76.0,
+  "dev_s4_accuracy": 70.0,
+  "selected_on_dev": {
+    "gate_mode": "conf_only",
+    "theta": 0.7,
+    "escalation_rate_pct": 6.0,
+    "overall_accuracy": 76.0,
+    "macro_f1": 75.16,
+    "fn_accuracy": 80.0,
+    "mr_accuracy": 80.0,
+    "avg_latency_sec": 80.68,
+    "avg_tokens": 2750.3
+  }
+}

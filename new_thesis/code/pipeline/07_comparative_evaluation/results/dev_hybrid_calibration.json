@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-10T16:21:24.776193",
+  "model": "clario/gemini-3.7-flash",
+  "dev_n": 50,
+  "per_dept": 10,
+  "seed": 123,
+  "dev_s2_accuracy": 72.0,
+  "dev_s4_accuracy": 74.0,
+  "selected_on_dev": {
+    "gate_mode": "conf_only",
+    "theta": 0.85,
+    "escalation_rate_pct": 16.0,
+    "overall_accuracy": 74.0,
+    "macro_f1": 73.02,
+    "fn_accuracy": 60.0,
+    "mr_accuracy": 90.0,
+    "avg_latency_sec": 12.922,
+    "avg_tokens": 2551.1
+  }
+}

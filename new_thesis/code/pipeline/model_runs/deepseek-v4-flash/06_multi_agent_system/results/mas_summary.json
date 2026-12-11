@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-12-11T00:51:57.970906",
+  "architecture": "Multi-Agent System (3-Agent Pipeline with Native Function Calling & RAG)",
+  "model_used": "clario/deepseek-v4-flash",
+  "total_evaluated": 500,
+  "overall_accuracy_percent": 73.0,
+  "function_call_success_rate": 100.0,
+  "average_latency_seconds": 64.548,
+  "average_tokens_per_ticket": 5838.4,
+  "reroute_analysis": {
+    "total_rerouted_tickets": 1,
+    "reroute_accuracy_percent": 0.0,
+    "reroute_successfully_corrected": 0
+  },
+  "per_department_metrics": {
+    "Estate Department": {
+      "total_tickets": 100,
+      "correct_predictions": 93,
+      "accuracy_percent": 93.0
+    },
+    "Operations": {
+      "total_tickets": 100,
+      "correct_predictions": 72,
+      "accuracy_percent": 72.0
+    },
+    "Finance": {
+      "total_tickets": 100,
+      "correct_predictions": 58,
+      "accuracy_percent": 58.0
+    },
+    "Marketing": {
+      "total_tickets": 100,
+      "correct_predictions": 66,
+      "accuracy_percent": 66.0
+    },
+    "Student Support Office": {
+      "total_tickets": 100,
+      "correct_predictions": 76,
+      "accuracy_percent": 76.0
+    }
+  }
+}

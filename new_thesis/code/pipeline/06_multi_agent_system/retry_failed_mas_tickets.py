@@ -100,7 +100,7 @@ def main():
     with open(schema_path, "r", encoding="utf-8") as f:
         tool_schema = json.load(f)
 
-    data_benchmark = pd.read_csv(WORKSPACE_ROOT / "pipeline" / "02_data_splitting" / "data" / "test_golden_benchmark_500.csv")
+    data_benchmark = pd.read_csv(WORKSPACE_ROOT / "pipeline" / "02_data_splitting" / "data" / "test_golden_benchmark_1000.csv")
     complaint_map = dict(zip(data_benchmark["FeedbackHeaderID"].astype(str), data_benchmark["CleanedComplaint"].astype(str)))
 
     df_lock = threading.Lock()

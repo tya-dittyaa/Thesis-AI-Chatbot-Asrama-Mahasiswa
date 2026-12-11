@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-12-10T15:44:04.683264",
+  "model_used": "clario/gemini-3.7-flash",
+  "total_evaluated": 500,
+  "overall_accuracy_percent": 75.0,
+  "json_validity_rate_percent": 100.0,
+  "average_latency_seconds": 12.106,
+  "total_tokens_consumed": 855370,
+  "average_tokens_per_ticket": 1710.7,
+  "reroute_analysis": {
+    "total_rerouted_tickets": 1,
+    "reroute_accuracy_percent": 0.0,
+    "reroute_successfully_corrected": 0
+  },
+  "per_department_metrics": {
+    "Estate Department": {
+      "total_tickets": 100,
+      "correct_predictions": 92,
+      "accuracy_percent": 92.0
+    },
+    "Operations": {
+      "total_tickets": 100,
+      "correct_predictions": 84,
+      "accuracy_percent": 84.0
+    },
+    "Finance": {
+      "total_tickets": 100,
+      "correct_predictions": 59,
+      "accuracy_percent": 59.0
+    },
+    "Marketing": {
+      "total_tickets": 100,
+      "correct_predictions": 70,
+      "accuracy_percent": 70.0
+    },
+    "Student Support Office": {
+      "total_tickets": 100,
+      "correct_predictions": 70,
+      "accuracy_percent": 70.0
+    }
+  }
+}

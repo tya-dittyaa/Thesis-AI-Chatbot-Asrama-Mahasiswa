@@ -1,0 +1,2 @@
+model=clario/gemini-3.7-flash
+completed_at=2026-12-10T16:26:05.209390

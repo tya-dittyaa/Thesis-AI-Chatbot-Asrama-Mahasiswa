@@ -418,7 +418,7 @@ def main():
 
     # Load data (selalu bersih - label noise sudah dihapus di tahap 02a)
     splitting_data_dir = base_dir.parent / "02_data_splitting" / "data"
-    data_path = splitting_data_dir / "test_golden_benchmark_500.csv"
+    data_path = splitting_data_dir / "test_golden_benchmark_1000.csv"
     if not data_path.exists():
         print(f"ERROR: Dataset benchmark tidak ditemukan di {data_path}")
         print("Jalankan dulu: python pipeline/02_data_splitting/split_data.py")

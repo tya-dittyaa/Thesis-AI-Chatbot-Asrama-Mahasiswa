@@ -10,6 +10,7 @@ Serta melakukan Error Propagation / Cascade Analysis pada Skenario 4 untuk Bab 4
 
 import sys
 import json
+import math
 from pathlib import Path
 from datetime import datetime
 import pandas as pd
@@ -168,13 +169,78 @@ def analyze_error_cascade(df_s2: pd.DataFrame, df_s3: pd.DataFrame, df_s4: pd.Da
     }
 
 
-def simulate_hybrid_architecture(df_s2: pd.DataFrame, df_s4: pd.DataFrame, theta: float = 0.85) -> dict:
+def mcnemar_exact(df_a: pd.DataFrame, df_b: pd.DataFrame, dept: str | None = None) -> dict:
+    """Exact two-sided McNemar's test on paired per-ticket correctness."""
+    a = df_a.set_index("FeedbackHeaderID")
+    b = df_b.set_index("FeedbackHeaderID")
+    common = a.index.intersection(b.index)
+    if dept is not None:
+        common = common[a.loc[common, "HandledDepartmentName"] == dept]
+    ca = a.loc[common, "IsCorrect"].astype(int).to_numpy()
+    cb = b.loc[common, "IsCorrect"].astype(int).to_numpy()
+    n_ab = int(((ca == 1) & (cb == 0)).sum())  # A right, B wrong
+    n_ba = int(((ca == 0) & (cb == 1)).sum())  # A wrong, B right
+    n_disc = n_ab + n_ba
+    if n_disc == 0:
+        p_val = 1.0
+        chi2_cc = 0.0
+    else:
+        k = min(n_ab, n_ba)
+        p_val = min(1.0, 2.0 * sum(math.comb(n_disc, i) for i in range(k + 1)) * (0.5 ** n_disc))
+        chi2_cc = ((max(0, abs(n_ab - n_ba) - 1)) ** 2) / n_disc
+    return {
+        "n": int(len(common)),
+        "a_only_correct": n_ab,
+        "b_only_correct": n_ba,
+        "chi2_cc": round(chi2_cc, 4),
+        "p_value_exact": round(p_val, 4),
+        "significant_005": bool(p_val < 0.05),
+    }
+
+
+def bootstrap_ci(df: pd.DataFrame, n_boot: int = 2000, seed: int = 42) -> dict:
+    """95% percentile bootstrap CI for overall accuracy and Macro-F1."""
+    rng = np.random.default_rng(seed)
+    y_true = df["HandledDepartmentName"].astype(str).to_numpy()
+    y_pred = df["PredictedDepartmentName"].astype(str).to_numpy()
+    correct = df["IsCorrect"].astype(int).to_numpy()
+    n = len(df)
+    idx_mat = rng.integers(0, n, size=(n_boot, n))
+    accs = correct[idx_mat].mean(axis=1) * 100.0
+    # Vectorized macro-F1 across bootstrap resamples
+    f1s = np.empty(n_boot, dtype=float)
+    dept_ids = {d: i for i, d in enumerate(DEPARTMENTS)}
+    yt_id = np.array([dept_ids.get(x, -1) for x in y_true])
+    yp_id = np.array([dept_ids.get(x, -1) for x in y_pred])
+    for b_i in range(n_boot):
+        idx = idx_mat[b_i]
+        t_s, p_s = yt_id[idx], yp_id[idx]
+        cls_f1 = []
+        for c in range(len(DEPARTMENTS)):
+            tp = int(((t_s == c) & (p_s == c)).sum())
+            fp = int(((t_s != c) & (p_s == c)).sum())
+            fn = int(((t_s == c) & (p_s != c)).sum())
+            denom = 2 * tp + fp + fn
+            cls_f1.append((2 * tp / denom) if denom > 0 else 0.0)
+        f1s[b_i] = float(np.mean(cls_f1) * 100.0)
+    return {
+        "accuracy_ci95": [round(float(np.percentile(accs, 2.5)), 2), round(float(np.percentile(accs, 97.5)), 2)],
+        "macro_f1_ci95": [round(float(np.percentile(f1s, 2.5)), 2), round(float(np.percentile(f1s, 97.5)), 2)],
+    }
+
+
+def simulate_hybrid_architecture(
+    df_s2: pd.DataFrame,
+    df_s4: pd.DataFrame,
+    theta: float = 0.85,
+    gate_mode: str = "finance_or_conf",
+) -> tuple[dict, pd.DataFrame]:
     """
-    Simulasi empiris Confidence & Domain-Gated Hybrid ITSM Triage Framework:
-    - Jalur Cepat (Tier-1: Skenario 2 Single-Agent) menangani tiket keluhan fisik/operasional yang selaras dengan kanal awal.
-    - Jalur Eskalasi (Tier-2: Skenario 4 Modular Chained MAS) diaktifkan hanya ketika:
-      (a) Tiket menyangkut domain kepatuhan regulasi/keuangan (`Finance`), ATAU
-      (b) Prediksi Tier-1 menyimpang dari kanal departemen awal (`Disagreement / Low Certainty Gate`).
+    Simulasi empiris Hybrid ITSM Triage Framework (Tier-1 S2 -> Tier-2 S4).
+    gate_mode:
+      - "finance_or_conf": eskalasi jika pred2 == Finance atau conf2 < theta
+      - "conf_only": eskalasi hanya jika conf2 < theta
+      - "fin_mkt_or_conf": eskalasi jika pred2 in {Finance, Marketing} atau conf2 < theta
     """
     s4_map = df_s4.set_index("FeedbackHeaderID").to_dict(orient="index")
     hybrid_rows = []
@@ -182,16 +248,23 @@ def simulate_hybrid_architecture(df_s2: pd.DataFrame, df_s4: pd.DataFrame, theta
 
     for _, row2 in df_s2.iterrows():
         tid = str(row2["FeedbackHeaderID"])
-        init_dept = str(row2.get("InitialDepartmentName", "")).strip()
         pred2 = str(row2.get("PredictedDepartmentName", "")).strip()
         row4 = s4_map.get(tid, row2.to_dict())
 
-        # Gate uses only Tier-1 outputs (never the portal department). Choose theta on a dev set, not the benchmark.
+        # Gate uses only Tier-1 outputs (never the portal department).
         conf2 = pd.to_numeric(row2.get("ConfidenceScore"), errors="coerce")
-        needs_escalation = (pred2 == "Finance") or pd.isna(conf2) or (conf2 < theta)
+        low_conf = pd.isna(conf2) or (conf2 < theta)
+        if gate_mode == "conf_only":
+            needs_escalation = low_conf
+        elif gate_mode == "fin_mkt_or_conf":
+            needs_escalation = (pred2 in {"Finance", "Marketing"}) or low_conf
+        else:
+            needs_escalation = (pred2 == "Finance") or low_conf
+
         if needs_escalation:
             escalated_count += 1
             chosen = row4.copy()
+            chosen["FeedbackHeaderID"] = tid
             # The Tier-1 pass has already been paid for, so escalated tickets cost both paths.
             chosen["TotalLatencySeconds"] = float(row4["TotalLatencySeconds"]) + float(row2["LatencySeconds"])
             chosen["TotalTokens"] = int(row4["TotalTokens"]) + int(row2["TotalTokens"])
@@ -202,10 +275,97 @@ def simulate_hybrid_architecture(df_s2: pd.DataFrame, df_s4: pd.DataFrame, theta
         hybrid_rows.append(chosen)
 
     df_hyb = pd.DataFrame(hybrid_rows)
-    m_hyb = compute_metrics_for_df(df_hyb, "Hybrid Tiered Framework (S2 Fast-Path + S4 MAS Escalation)")
+    m_hyb = compute_metrics_for_df(df_hyb, f"Hybrid ({gate_mode}, theta={theta})")
+    m_hyb["gate_mode"] = gate_mode
+    m_hyb["theta"] = theta
     m_hyb["escalation_rate_percent"] = round(escalated_count / len(df_s2) * 100, 2)
     m_hyb["fast_path_rate_percent"] = round((len(df_s2) - escalated_count) / len(df_s2) * 100, 2)
-    return m_hyb
+    return m_hyb, df_hyb
+
+
+def sweep_hybrid_thresholds(df_s2: pd.DataFrame, df_s4: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for gate in ["conf_only", "finance_or_conf", "fin_mkt_or_conf"]:
+        for theta in [0.70, 0.80, 0.85, 0.90, 0.95, 0.98, 1.00]:
+            m, _ = simulate_hybrid_architecture(df_s2, df_s4, theta=theta, gate_mode=gate)
+            rows.append({
+                "gate_mode": gate,
+                "theta": theta,
+                "escalation_rate_pct": m["escalation_rate_percent"],
+                "overall_accuracy": m["overall_accuracy"],
+                "macro_f1": m["macro_f1"],
+                "fn_accuracy": m["per_department_accuracy"]["Finance"],
+                "mr_accuracy": m["per_department_accuracy"]["Marketing"],
+                "avg_latency_sec": m["average_latency_sec"],
+                "avg_tokens": m["average_tokens_ticket"],
+            })
+    return pd.DataFrame(rows)
+
+
+def generate_hybrid_pareto_chart(df_sweep: pd.DataFrame, m_s2: dict, m_s4: dict, save_path: Path):
+    plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), dpi=300)
+    styles = {
+        "conf_only": ("#2980B9", "o", "Confidence-Only Gate"),
+        "finance_or_conf": ("#E67E22", "s", "Finance + Confidence Gate"),
+        "fin_mkt_or_conf": ("#27AE60", "^", "Finance/Marketing + Confidence Gate"),
+    }
+    for gate, (col, mk, label) in styles.items():
+        sub = df_sweep[df_sweep["gate_mode"] == gate]
+        ax1.plot(sub["avg_latency_sec"], sub["macro_f1"], marker=mk, color=col, linewidth=1.8, label=label)
+        ax2.plot(sub["avg_tokens"], sub["fn_accuracy"], marker=mk, color=col, linewidth=1.8, label=label)
+    ax1.scatter([m_s2["average_latency_sec"], m_s4["average_latency_sec"]], [m_s2["macro_f1"], m_s4["macro_f1"]],
+                color=["#34495E", "#C0392B"], s=70, zorder=5)
+    ax1.annotate("S2", (m_s2["average_latency_sec"], m_s2["macro_f1"]), xytext=(5, 4), textcoords="offset points", fontweight="bold")
+    ax1.annotate("S4", (m_s4["average_latency_sec"], m_s4["macro_f1"]), xytext=(-16, 4), textcoords="offset points", fontweight="bold")
+    ax1.set_xlabel("Rata-rata Latensi (detik/tiket)", fontweight="bold")
+    ax1.set_ylabel("Macro-F1 (%)", fontweight="bold")
+    ax1.set_title("Trade-Off Macro-F1 vs Latensi", fontweight="bold")
+    ax1.legend(fontsize=8.5)
+
+    ax2.scatter([m_s2["average_tokens_ticket"], m_s4["average_tokens_ticket"]],
+                [m_s2["per_department_accuracy"]["Finance"], m_s4["per_department_accuracy"]["Finance"]],
+                color=["#34495E", "#C0392B"], s=70, zorder=5)
+    ax2.annotate("S2", (m_s2["average_tokens_ticket"], m_s2["per_department_accuracy"]["Finance"]), xytext=(5, 4), textcoords="offset points", fontweight="bold")
+    ax2.annotate("S4", (m_s4["average_tokens_ticket"], m_s4["per_department_accuracy"]["Finance"]), xytext=(-16, 4), textcoords="offset points", fontweight="bold")
+    ax2.set_xlabel("Rata-rata Token / Tiket", fontweight="bold")
+    ax2.set_ylabel("Akurasi Finance (%)", fontweight="bold")
+    ax2.set_title("Trade-Off Akurasi Finance vs Konsumsi Token", fontweight="bold")
+    ax2.legend(fontsize=8.5)
+
+    plt.suptitle("Analisis Sensitivitas Threshold Hybrid (S2 Fast-Path + S4 MAS)", fontsize=13, fontweight="bold", y=0.98)
+    plt.tight_layout(rect=[0, 0, 1, 0.94])
+    fig.savefig(save_path)
+    plt.close(fig)
+
+
+def export_agent3_human_eval_sample(df_s4: pd.DataFrame, benchmark_path: Path, save_path: Path, per_dept: int = 10, seed: int = 42):
+    """Export stratified 50-ticket sample (10/dept) for 2-rater human eval of entity extraction & Agent 3 replies."""
+    cols = [
+        "FeedbackHeaderID", "HandledDepartmentName", "PredictedDepartmentName",
+        "PredictedCategory", "UrgencyLevel", "FacilityItem", "ConfidenceScore",
+        "IsCorrect", "RoutingReason", "OfficialStaffReply",
+    ]
+    sub = df_s4[[c for c in cols if c in df_s4.columns]].copy()
+    if benchmark_path.exists():
+        bench = pd.read_csv(benchmark_path, usecols=["FeedbackHeaderID", "CleanedComplaint"])
+        sub = sub.merge(bench, on="FeedbackHeaderID", how="left")
+    parts = []
+    for d in DEPARTMENTS:
+        d_df = sub[sub["HandledDepartmentName"] == d]
+        parts.append(d_df.sample(n=min(per_dept, len(d_df)), random_state=seed))
+    sample_df = pd.concat(parts, ignore_index=True)
+    ordered = ["FeedbackHeaderID", "HandledDepartmentName", "CleanedComplaint", "PredictedDepartmentName",
+               "PredictedCategory", "UrgencyLevel", "FacilityItem", "ConfidenceScore", "IsCorrect",
+               "RoutingReason", "OfficialStaffReply"]
+    sample_df = sample_df[[c for c in ordered if c in sample_df.columns]]
+    for col in [
+        "Rater1_EntityCorrect_01", "Rater1_UrgencyOk_01", "Rater1_ReplyEmpathy_1to5", "Rater1_NoHallucination_01",
+        "Rater2_EntityCorrect_01", "Rater2_UrgencyOk_01", "Rater2_ReplyEmpathy_1to5", "Rater2_NoHallucination_01",
+        "ReviewerNotes",
+    ]:
+        sample_df[col] = ""
+    sample_df.to_csv(save_path, index=False, encoding="utf-8-sig")
 
 
 def generate_4scenario_accuracy_chart(metrics_list: list[dict], save_path: Path):
@@ -316,7 +476,27 @@ def main():
     m_s2 = compute_metrics_for_df(df_s2, "Skenario 2: Monolithic Single-Agent")
     m_s3 = compute_metrics_for_df(df_s3, "Skenario 3: Single-Agent + RAG")
     m_s4 = compute_metrics_for_df(df_s4, "Skenario 4: Modular Chained MAS")
-    m_hyb = simulate_hybrid_architecture(df_s2, df_s4)
+    m_hyb, df_hyb = simulate_hybrid_architecture(df_s2, df_s4, theta=0.85, gate_mode="finance_or_conf")
+    df_sweep = sweep_hybrid_thresholds(df_s2, df_s4)
+
+    for m, df_cur in [(m_s1, df_s1), (m_s2, df_s2), (m_s3, df_s3), (m_s4, df_s4), (m_hyb, df_hyb)]:
+        m.update(bootstrap_ci(df_cur))
+
+    stat_tests = {
+        "overall": {
+            "S1_vs_S2": mcnemar_exact(df_s1, df_s2),
+            "S1_vs_S3": mcnemar_exact(df_s1, df_s3),
+            "S1_vs_S4": mcnemar_exact(df_s1, df_s4),
+            "S2_vs_S3": mcnemar_exact(df_s2, df_s3),
+            "S2_vs_S4": mcnemar_exact(df_s2, df_s4),
+            "S3_vs_S4": mcnemar_exact(df_s3, df_s4),
+            "S2_vs_Hybrid": mcnemar_exact(df_s2, df_hyb),
+            "S4_vs_Hybrid": mcnemar_exact(df_s4, df_hyb),
+        },
+        "per_department_S4_vs_S3": {d: mcnemar_exact(df_s4, df_s3, dept=d) for d in DEPARTMENTS},
+        "per_department_S4_vs_S2": {d: mcnemar_exact(df_s4, df_s2, dept=d) for d in DEPARTMENTS},
+        "per_department_S4_vs_S1": {d: mcnemar_exact(df_s4, df_s1, dept=d) for d in DEPARTMENTS},
+    }
 
     cascade = analyze_error_cascade(df_s2, df_s3, df_s4)
 
@@ -324,6 +504,11 @@ def main():
     results_dir.mkdir(parents=True, exist_ok=True)
     fig_dir = results_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
+
+    df_sweep.to_csv(results_dir / "hybrid_threshold_sweep.csv", index=False, encoding="utf-8")
+    generate_hybrid_pareto_chart(df_sweep, m_s2, m_s4, fig_dir / "hybrid_pareto_tradeoff.png")
+    bench_path = pipeline_dir / "02_data_splitting" / "data" / "test_golden_benchmark_1000.csv"
+    export_agent3_human_eval_sample(df_s4, bench_path, results_dir / "agent3_entity_eval_sample_50.csv")
 
     summary = {
         "timestamp": datetime.now().isoformat(),
@@ -334,6 +519,8 @@ def main():
             "scenario_4_multi_agent_mas": m_s4,
             "hybrid_tiered_framework": m_hyb,
         },
+        "statistical_tests_mcnemar": stat_tests,
+        "hybrid_threshold_sweep": df_sweep.to_dict(orient="records"),
         "error_cascade_analysis_s4": cascade,
     }
 
@@ -350,10 +537,10 @@ def main():
         },
         {
             "Metrik Evaluasi": "Akurasi Keseluruhan (%)",
-            "Skenario 1 (Classical ML)": f"{m_s1['overall_accuracy']}% ({m_s1['correct_tickets']}/500)",
-            "Skenario 2 (Single-Agent)": f"{m_s2['overall_accuracy']}% ({m_s2['correct_tickets']}/500)",
-            "Skenario 3 (Single+RAG)": f"{m_s3['overall_accuracy']}% ({m_s3['correct_tickets']}/500)",
-            "Skenario 4 (Chained MAS)": f"{m_s4['overall_accuracy']}% ({m_s4['correct_tickets']}/500)",
+            "Skenario 1 (Classical ML)": f"{m_s1['overall_accuracy']}% ({m_s1['correct_tickets']}/{m_s1['total_tickets']})",
+            "Skenario 2 (Single-Agent)": f"{m_s2['overall_accuracy']}% ({m_s2['correct_tickets']}/{m_s2['total_tickets']})",
+            "Skenario 3 (Single+RAG)": f"{m_s3['overall_accuracy']}% ({m_s3['correct_tickets']}/{m_s3['total_tickets']})",
+            "Skenario 4 (Chained MAS)": f"{m_s4['overall_accuracy']}% ({m_s4['correct_tickets']}/{m_s4['total_tickets']})",
         },
         {
             "Metrik Evaluasi": "Macro-Precision (%)",
@@ -435,6 +622,14 @@ def main():
 
     print("\n" + "=" * 85)
     print("COMPARATIVE EVALUATION SUMMARY (4 SCENARIOS - GOLDEN BENCHMARK N=500):")
+    print("\nSTATISTICAL TESTS (EXACT MCNEMAR, OVERALL):")
+    for pair, res in stat_tests["overall"].items():
+        print(f"  {pair:14s}: a_only={res['a_only_correct']:2d}, b_only={res['b_only_correct']:2d}, p={res['p_value_exact']:.4f} (sig={res['significant_005']})")
+    print("\n95% BOOTSTRAP CI (ACCURACY / MACRO-F1):")
+    for label, m in [("S1", m_s1), ("S2", m_s2), ("S3", m_s3), ("S4", m_s4), ("Hybrid", m_hyb)]:
+        print(f"  {label:6s}: Acc {m['overall_accuracy']}% {m['accuracy_ci95']} | Macro-F1 {m['macro_f1']}% {m['macro_f1_ci95']}")
+    print("\nHYBRID THRESHOLD SWEEP (TOP CONFIGS):")
+    print(df_sweep.to_string(index=False))
     print("=" * 85)
     print(md_table)
     print("\nERROR CASCADE ANALYSIS (SKENARIO 4):")
@@ -449,6 +644,14 @@ def main():
         "escalation_rate_percent": m_hyb["escalation_rate_percent"],
         "per_department_accuracy": m_hyb["per_department_accuracy"]
     }, indent=2, ensure_ascii=False))
+    print("\nSTATISTICAL TESTS (EXACT MCNEMAR, OVERALL):")
+    for pair, res in stat_tests["overall"].items():
+        print(f"  {pair:14s}: a_only={res['a_only_correct']:2d}, b_only={res['b_only_correct']:2d}, p={res['p_value_exact']:.4f} (sig={res['significant_005']})")
+    print("\n95% BOOTSTRAP CI (ACCURACY / MACRO-F1):")
+    for label, m in [("S1", m_s1), ("S2", m_s2), ("S3", m_s3), ("S4", m_s4), ("Hybrid", m_hyb)]:
+        print(f"  {label:6s}: Acc {m['overall_accuracy']}% {m['accuracy_ci95']} | Macro-F1 {m['macro_f1']}% {m['macro_f1_ci95']}")
+    print("\nHYBRID THRESHOLD SWEEP (TOP CONFIGS):")
+    print(df_sweep.to_string(index=False))
     print("=" * 85)
 
 

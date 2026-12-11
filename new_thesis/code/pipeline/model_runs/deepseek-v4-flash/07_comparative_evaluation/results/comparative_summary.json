@@ -1,0 +1,719 @@
+{
+  "timestamp": "2026-12-11T00:52:13.689736",
+  "scenarios": {
+    "scenario_1_classical_ml": {
+      "architecture": "Skenario 1: Classical ML (TF-IDF + LR)",
+      "total_tickets": 500,
+      "correct_tickets": 380,
+      "overall_accuracy": 76.0,
+      "macro_precision": 77.57,
+      "macro_recall": 76.0,
+      "macro_f1": 75.9,
+      "weighted_f1": 75.9,
+      "schema_validity_rate": 0.0,
+      "average_latency_sec": 0.0015,
+      "average_tokens_ticket": 0.0,
+      "per_department_accuracy": {
+        "Estate Department": 91.0,
+        "Operations": 86.0,
+        "Finance": 72.0,
+        "Marketing": 63.0,
+        "Student Support Office": 68.0
+      },
+      "per_department_precision": {
+        "Estate Department": 79.82,
+        "Operations": 63.7,
+        "Finance": 77.42,
+        "Marketing": 75.0,
+        "Student Support Office": 91.89
+      },
+      "per_department_recall": {
+        "Estate Department": 91.0,
+        "Operations": 86.0,
+        "Finance": 72.0,
+        "Marketing": 63.0,
+        "Student Support Office": 68.0
+      },
+      "per_department_f1": {
+        "Estate Department": 85.05,
+        "Operations": 73.19,
+        "Finance": 74.61,
+        "Marketing": 68.48,
+        "Student Support Office": 78.16
+      },
+      "avg_confidence_score": 0.749,
+      "confidence_on_correct": 0.796,
+      "confidence_on_wrong": 0.602,
+      "accuracy_ci95": [
+        72.4,
+        79.8
+      ],
+      "macro_f1_ci95": [
+        72.19,
+        79.63
+      ]
+    },
+    "scenario_2_single_agent": {
+      "architecture": "Skenario 2: Monolithic Single-Agent",
+      "total_tickets": 500,
+      "correct_tickets": 370,
+      "overall_accuracy": 74.0,
+      "macro_precision": 74.42,
+      "macro_recall": 74.0,
+      "macro_f1": 73.75,
+      "weighted_f1": 73.75,
+      "schema_validity_rate": 100.0,
+      "average_latency_sec": 8.54,
+      "average_tokens_ticket": 1956.6,
+      "per_department_accuracy": {
+        "Estate Department": 95.0,
+        "Operations": 71.0,
+        "Finance": 65.0,
+        "Marketing": 68.0,
+        "Student Support Office": 71.0
+      },
+      "per_department_precision": {
+        "Estate Department": 76.0,
+        "Operations": 67.62,
+        "Finance": 82.28,
+        "Marketing": 67.33,
+        "Student Support Office": 78.89
+      },
+      "per_department_recall": {
+        "Estate Department": 95.0,
+        "Operations": 71.0,
+        "Finance": 65.0,
+        "Marketing": 68.0,
+        "Student Support Office": 71.0
+      },
+      "per_department_f1": {
+        "Estate Department": 84.44,
+        "Operations": 69.27,
+        "Finance": 72.63,
+        "Marketing": 67.66,
+        "Student Support Office": 74.74
+      },
+      "avg_confidence_score": 0.915,
+      "confidence_on_correct": 0.939,
+      "confidence_on_wrong": 0.85,
+      "accuracy_ci95": [
+        70.4,
+        77.8
+      ],
+      "macro_f1_ci95": [
+        69.98,
+        77.35
+      ]
+    },
+    "scenario_3_single_agent_rag": {
+      "architecture": "Skenario 3: Single-Agent + RAG",
+      "total_tickets": 500,
+      "correct_tickets": 373,
+      "overall_accuracy": 74.6,
+      "macro_precision": 75.07,
+      "macro_recall": 74.6,
+      "macro_f1": 74.35,
+      "weighted_f1": 74.35,
+      "schema_validity_rate": 100.0,
+      "average_latency_sec": 15.037,
+      "average_tokens_ticket": 2277.2,
+      "per_department_accuracy": {
+        "Estate Department": 93.0,
+        "Operations": 79.0,
+        "Finance": 63.0,
+        "Marketing": 66.0,
+        "Student Support Office": 72.0
+      },
+      "per_department_precision": {
+        "Estate Department": 76.86,
+        "Operations": 68.7,
+        "Finance": 78.75,
+        "Marketing": 67.35,
+        "Student Support Office": 83.72
+      },
+      "per_department_recall": {
+        "Estate Department": 93.0,
+        "Operations": 79.0,
+        "Finance": 63.0,
+        "Marketing": 66.0,
+        "Student Support Office": 72.0
+      },
+      "per_department_f1": {
+        "Estate Department": 84.16,
+        "Operations": 73.49,
+        "Finance": 70.0,
+        "Marketing": 66.67,
+        "Student Support Office": 77.42
+      },
+      "avg_confidence_score": 0.916,
+      "confidence_on_correct": 0.936,
+      "confidence_on_wrong": 0.858,
+      "accuracy_ci95": [
+        71.0,
+        78.4
+      ],
+      "macro_f1_ci95": [
+        70.37,
+        78.01
+      ]
+    },
+    "scenario_4_multi_agent_mas": {
+      "architecture": "Skenario 4: Modular Chained MAS",
+      "total_tickets": 500,
+      "correct_tickets": 365,
+      "overall_accuracy": 73.0,
+      "macro_precision": 73.18,
+      "macro_recall": 73.0,
+      "macro_f1": 72.67,
+      "weighted_f1": 72.67,
+      "schema_validity_rate": 100.0,
+      "average_latency_sec": 64.548,
+      "average_tokens_ticket": 5838.4,
+      "per_department_accuracy": {
+        "Estate Department": 93.0,
+        "Operations": 72.0,
+        "Finance": 58.0,
+        "Marketing": 66.0,
+        "Student Support Office": 76.0
+      },
+      "per_department_precision": {
+        "Estate Department": 78.15,
+        "Operations": 69.23,
+        "Finance": 77.33,
+        "Marketing": 62.86,
+        "Student Support Office": 78.35
+      },
+      "per_department_recall": {
+        "Estate Department": 93.0,
+        "Operations": 72.0,
+        "Finance": 58.0,
+        "Marketing": 66.0,
+        "Student Support Office": 76.0
+      },
+      "per_department_f1": {
+        "Estate Department": 84.93,
+        "Operations": 70.59,
+        "Finance": 66.29,
+        "Marketing": 64.39,
+        "Student Support Office": 77.16
+      },
+      "avg_confidence_score": 0.875,
+      "confidence_on_correct": 0.903,
+      "confidence_on_wrong": 0.798,
+      "accuracy_ci95": [
+        69.2,
+        76.8
+      ],
+      "macro_f1_ci95": [
+        68.94,
+        76.44
+      ]
+    },
+    "hybrid_tiered_framework": {
+      "architecture": "Hybrid (finance_or_conf, theta=0.85)",
+      "total_tickets": 500,
+      "correct_tickets": 362,
+      "overall_accuracy": 72.4,
+      "macro_precision": 72.88,
+      "macro_recall": 72.4,
+      "macro_f1": 72.03,
+      "weighted_f1": 72.03,
+      "schema_validity_rate": 26.0,
+      "average_latency_sec": 25.44,
+      "average_tokens_ticket": 3541.9,
+      "per_department_accuracy": {
+        "Estate Department": 93.0,
+        "Operations": 73.0,
+        "Finance": 55.0,
+        "Marketing": 68.0,
+        "Student Support Office": 73.0
+      },
+      "per_department_precision": {
+        "Estate Department": 76.23,
+        "Operations": 69.52,
+        "Finance": 77.46,
+        "Marketing": 61.82,
+        "Student Support Office": 79.35
+      },
+      "per_department_recall": {
+        "Estate Department": 93.0,
+        "Operations": 73.0,
+        "Finance": 55.0,
+        "Marketing": 68.0,
+        "Student Support Office": 73.0
+      },
+      "per_department_f1": {
+        "Estate Department": 83.78,
+        "Operations": 71.22,
+        "Finance": 64.33,
+        "Marketing": 64.76,
+        "Student Support Office": 76.04
+      },
+      "avg_confidence_score": 0.909,
+      "confidence_on_correct": 0.932,
+      "confidence_on_wrong": 0.847,
+      "gate_mode": "finance_or_conf",
+      "theta": 0.85,
+      "escalation_rate_percent": 26.0,
+      "fast_path_rate_percent": 74.0,
+      "accuracy_ci95": [
+        68.6,
+        76.4
+      ],
+      "macro_f1_ci95": [
+        68.2,
+        75.79
+      ]
+    }
+  },
+  "statistical_tests_mcnemar": {
+    "overall": {
+      "S1_vs_S2": {
+        "n": 500,
+        "a_only_correct": 55,
+        "b_only_correct": 45,
+        "chi2_cc": 0.81,
+        "p_value_exact": 0.3682,
+        "significant_005": false
+      },
+      "S1_vs_S3": {
+        "n": 500,
+        "a_only_correct": 48,
+        "b_only_correct": 41,
+        "chi2_cc": 0.4045,
+        "p_value_exact": 0.525,
+        "significant_005": false
+      },
+      "S1_vs_S4": {
+        "n": 500,
+        "a_only_correct": 58,
+        "b_only_correct": 43,
+        "chi2_cc": 1.9406,
+        "p_value_exact": 0.1633,
+        "significant_005": false
+      },
+      "S2_vs_S3": {
+        "n": 500,
+        "a_only_correct": 14,
+        "b_only_correct": 17,
+        "chi2_cc": 0.129,
+        "p_value_exact": 0.7201,
+        "significant_005": false
+      },
+      "S2_vs_S4": {
+        "n": 500,
+        "a_only_correct": 21,
+        "b_only_correct": 16,
+        "chi2_cc": 0.4324,
+        "p_value_exact": 0.5114,
+        "significant_005": false
+      },
+      "S3_vs_S4": {
+        "n": 500,
+        "a_only_correct": 22,
+        "b_only_correct": 14,
+        "chi2_cc": 1.3611,
+        "p_value_exact": 0.243,
+        "significant_005": false
+      },
+      "S2_vs_Hybrid": {
+        "n": 500,
+        "a_only_correct": 15,
+        "b_only_correct": 7,
+        "chi2_cc": 2.2273,
+        "p_value_exact": 0.1338,
+        "significant_005": false
+      },
+      "S4_vs_Hybrid": {
+        "n": 500,
+        "a_only_correct": 9,
+        "b_only_correct": 6,
+        "chi2_cc": 0.2667,
+        "p_value_exact": 0.6072,
+        "significant_005": false
+      }
+    },
+    "per_department_S4_vs_S3": {
+      "Estate Department": {
+        "n": 100,
+        "a_only_correct": 0,
+        "b_only_correct": 0,
+        "chi2_cc": 0.0,
+        "p_value_exact": 1.0,
+        "significant_005": false
+      },
+      "Operations": {
+        "n": 100,
+        "a_only_correct": 3,
+        "b_only_correct": 10,
+        "chi2_cc": 2.7692,
+        "p_value_exact": 0.0923,
+        "significant_005": false
+      },
+      "Finance": {
+        "n": 100,
+        "a_only_correct": 5,
+        "b_only_correct": 10,
+        "chi2_cc": 1.0667,
+        "p_value_exact": 0.3018,
+        "significant_005": false
+      },
+      "Marketing": {
+        "n": 100,
+        "a_only_correct": 1,
+        "b_only_correct": 1,
+        "chi2_cc": 0.0,
+        "p_value_exact": 1.0,
+        "significant_005": false
+      },
+      "Student Support Office": {
+        "n": 100,
+        "a_only_correct": 5,
+        "b_only_correct": 1,
+        "chi2_cc": 1.5,
+        "p_value_exact": 0.2188,
+        "significant_005": false
+      }
+    },
+    "per_department_S4_vs_S2": {
+      "Estate Department": {
+        "n": 100,
+        "a_only_correct": 0,
+        "b_only_correct": 2,
+        "chi2_cc": 0.5,
+        "p_value_exact": 0.5,
+        "significant_005": false
+      },
+      "Operations": {
+        "n": 100,
+        "a_only_correct": 6,
+        "b_only_correct": 5,
+        "chi2_cc": 0.0,
+        "p_value_exact": 1.0,
+        "significant_005": false
+      },
+      "Finance": {
+        "n": 100,
+        "a_only_correct": 3,
+        "b_only_correct": 10,
+        "chi2_cc": 2.7692,
+        "p_value_exact": 0.0923,
+        "significant_005": false
+      },
+      "Marketing": {
+        "n": 100,
+        "a_only_correct": 1,
+        "b_only_correct": 3,
+        "chi2_cc": 0.25,
+        "p_value_exact": 0.625,
+        "significant_005": false
+      },
+      "Student Support Office": {
+        "n": 100,
+        "a_only_correct": 6,
+        "b_only_correct": 1,
+        "chi2_cc": 2.2857,
+        "p_value_exact": 0.125,
+        "significant_005": false
+      }
+    },
+    "per_department_S4_vs_S1": {
+      "Estate Department": {
+        "n": 100,
+        "a_only_correct": 4,
+        "b_only_correct": 2,
+        "chi2_cc": 0.1667,
+        "p_value_exact": 0.6875,
+        "significant_005": false
+      },
+      "Operations": {
+        "n": 100,
+        "a_only_correct": 2,
+        "b_only_correct": 16,
+        "chi2_cc": 9.3889,
+        "p_value_exact": 0.0013,
+        "significant_005": true
+      },
+      "Finance": {
+        "n": 100,
+        "a_only_correct": 8,
+        "b_only_correct": 22,
+        "chi2_cc": 5.6333,
+        "p_value_exact": 0.0161,
+        "significant_005": true
+      },
+      "Marketing": {
+        "n": 100,
+        "a_only_correct": 14,
+        "b_only_correct": 11,
+        "chi2_cc": 0.16,
+        "p_value_exact": 0.69,
+        "significant_005": false
+      },
+      "Student Support Office": {
+        "n": 100,
+        "a_only_correct": 15,
+        "b_only_correct": 7,
+        "chi2_cc": 2.2273,
+        "p_value_exact": 0.1338,
+        "significant_005": false
+      }
+    }
+  },
+  "hybrid_threshold_sweep": [
+    {
+      "gate_mode": "conf_only",
+      "theta": 0.7,
+      "escalation_rate_pct": 3.4,
+      "overall_accuracy": 74.2,
+      "macro_f1": 73.95,
+      "fn_accuracy": 65.0,
+      "mr_accuracy": 68.0,
+      "avg_latency_sec": 9.939,
+      "avg_tokens": 2154.5
+    },
+    {
+      "gate_mode": "conf_only",
+      "theta": 0.8,
+      "escalation_rate_pct": 8.0,
+      "overall_accuracy": 74.2,
+      "macro_f1": 73.94,
+      "fn_accuracy": 64.0,
+      "mr_accuracy": 68.0,
+      "avg_latency_sec": 12.462,
+      "avg_tokens": 2449.4
+    },
+    {
+      "gate_mode": "conf_only",
+      "theta": 0.85,
+      "escalation_rate_pct": 12.0,
+      "overall_accuracy": 73.6,
+      "macro_f1": 73.33,
+      "fn_accuracy": 61.0,
+      "mr_accuracy": 68.0,
+      "avg_latency_sec": 15.539,
+      "avg_tokens": 2729.2
+    },
+    {
+      "gate_mode": "conf_only",
+      "theta": 0.9,
+      "escalation_rate_pct": 23.2,
+      "overall_accuracy": 73.4,
+      "macro_f1": 73.11,
+      "fn_accuracy": 60.0,
+      "mr_accuracy": 67.0,
+      "avg_latency_sec": 22.461,
+      "avg_tokens": 3431.6
+    },
+    {
+      "gate_mode": "conf_only",
+      "theta": 0.95,
+      "escalation_rate_pct": 32.2,
+      "overall_accuracy": 72.8,
+      "macro_f1": 72.47,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 27.787,
+      "avg_tokens": 3979.4
+    },
+    {
+      "gate_mode": "conf_only",
+      "theta": 0.98,
+      "escalation_rate_pct": 72.0,
+      "overall_accuracy": 73.0,
+      "macro_f1": 72.67,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 52.316,
+      "avg_tokens": 6281.3
+    },
+    {
+      "gate_mode": "conf_only",
+      "theta": 1.0,
+      "escalation_rate_pct": 100.0,
+      "overall_accuracy": 73.0,
+      "macro_f1": 72.67,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 73.088,
+      "avg_tokens": 7795.0
+    },
+    {
+      "gate_mode": "finance_or_conf",
+      "theta": 0.7,
+      "escalation_rate_pct": 19.2,
+      "overall_accuracy": 72.2,
+      "macro_f1": 71.79,
+      "fn_accuracy": 55.0,
+      "mr_accuracy": 68.0,
+      "avg_latency_sec": 21.499,
+      "avg_tokens": 3097.5
+    },
+    {
+      "gate_mode": "finance_or_conf",
+      "theta": 0.8,
+      "escalation_rate_pct": 23.4,
+      "overall_accuracy": 72.4,
+      "macro_f1": 71.99,
+      "fn_accuracy": 55.0,
+      "mr_accuracy": 68.0,
+      "avg_latency_sec": 23.658,
+      "avg_tokens": 3371.5
+    },
+    {
+      "gate_mode": "finance_or_conf",
+      "theta": 0.85,
+      "escalation_rate_pct": 26.0,
+      "overall_accuracy": 72.4,
+      "macro_f1": 72.03,
+      "fn_accuracy": 55.0,
+      "mr_accuracy": 68.0,
+      "avg_latency_sec": 25.44,
+      "avg_tokens": 3541.9
+    },
+    {
+      "gate_mode": "finance_or_conf",
+      "theta": 0.9,
+      "escalation_rate_pct": 35.4,
+      "overall_accuracy": 72.6,
+      "macro_f1": 72.24,
+      "fn_accuracy": 56.0,
+      "mr_accuracy": 67.0,
+      "avg_latency_sec": 30.89,
+      "avg_tokens": 4130.8
+    },
+    {
+      "gate_mode": "finance_or_conf",
+      "theta": 0.95,
+      "escalation_rate_pct": 42.2,
+      "overall_accuracy": 72.6,
+      "macro_f1": 72.25,
+      "fn_accuracy": 57.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 34.784,
+      "avg_tokens": 4551.3
+    },
+    {
+      "gate_mode": "finance_or_conf",
+      "theta": 0.98,
+      "escalation_rate_pct": 76.6,
+      "overall_accuracy": 73.0,
+      "macro_f1": 72.67,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 55.356,
+      "avg_tokens": 6545.6
+    },
+    {
+      "gate_mode": "finance_or_conf",
+      "theta": 1.0,
+      "escalation_rate_pct": 100.0,
+      "overall_accuracy": 73.0,
+      "macro_f1": 72.67,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 73.088,
+      "avg_tokens": 7795.0
+    },
+    {
+      "gate_mode": "fin_mkt_or_conf",
+      "theta": 0.7,
+      "escalation_rate_pct": 39.2,
+      "overall_accuracy": 72.6,
+      "macro_f1": 72.21,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 65.0,
+      "avg_latency_sec": 30.852,
+      "avg_tokens": 4360.7
+    },
+    {
+      "gate_mode": "fin_mkt_or_conf",
+      "theta": 0.8,
+      "escalation_rate_pct": 42.4,
+      "overall_accuracy": 72.8,
+      "macro_f1": 72.44,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 32.508,
+      "avg_tokens": 4566.4
+    },
+    {
+      "gate_mode": "fin_mkt_or_conf",
+      "theta": 0.85,
+      "escalation_rate_pct": 44.4,
+      "overall_accuracy": 72.8,
+      "macro_f1": 72.46,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 33.832,
+      "avg_tokens": 4698.9
+    },
+    {
+      "gate_mode": "fin_mkt_or_conf",
+      "theta": 0.9,
+      "escalation_rate_pct": 52.0,
+      "overall_accuracy": 72.8,
+      "macro_f1": 72.47,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 38.201,
+      "avg_tokens": 5167.8
+    },
+    {
+      "gate_mode": "fin_mkt_or_conf",
+      "theta": 0.95,
+      "escalation_rate_pct": 56.0,
+      "overall_accuracy": 72.8,
+      "macro_f1": 72.47,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 40.368,
+      "avg_tokens": 5421.7
+    },
+    {
+      "gate_mode": "fin_mkt_or_conf",
+      "theta": 0.98,
+      "escalation_rate_pct": 79.0,
+      "overall_accuracy": 73.0,
+      "macro_f1": 72.67,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 56.012,
+      "avg_tokens": 6685.9
+    },
+    {
+      "gate_mode": "fin_mkt_or_conf",
+      "theta": 1.0,
+      "escalation_rate_pct": 100.0,
+      "overall_accuracy": 73.0,
+      "macro_f1": 72.67,
+      "fn_accuracy": 58.0,
+      "mr_accuracy": 66.0,
+      "avg_latency_sec": 73.088,
+      "avg_tokens": 7795.0
+    }
+  ],
+  "error_cascade_analysis_s4": {
+    "total_misclassified_s4": 135,
+    "retrieval_context_noise": {
+      "count": 8,
+      "percent_of_errors": 5.9
+    },
+    "agent_chaining_loss": {
+      "count": 22,
+      "percent_of_errors": 16.3
+    },
+    "intrinsic_borderline_ambiguity": {
+      "count": 105,
+      "percent_of_errors": 77.8
+    },
+    "top_confusion_pairs": {
+      "FN -> MR": 32,
+      "MR -> FN": 15,
+      "OP -> SO": 15,
+      "MR -> OP": 14,
+      "SO -> ED": 11,
+      "SO -> OP": 10
+    }
+  }
+}

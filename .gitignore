@@ -27,9 +27,13 @@ evaluation_vps.log
 
 # Temporary & Local Backup Checkpoints
 *.bak
+*.bak_v500
 *_backup_*
 *.tmp
+*.tar.gz
 **/check_keys.py
+**/_archive_*/
+**/_partial_*/
 
 # Large Datasets & Historical Population Dumps (>10MB)
 **/data/raw/
@@ -37,10 +41,13 @@ evaluation_vps.log
 **/feedback_2015_2025.csv
 **/feedback_2015_2025_clean.csv
 **/train_pool.csv
+**/train_pool_v500.csv
 **/anomaly_samples.csv
 
 # EXPLICITLY KEEP: Official Golden Benchmark & RAG Chunks
 !**/test_golden_benchmark_500.csv
+!**/test_golden_benchmark_1000.csv
+!**/dev_set_50.csv
 !**/handbook_chunks.json
 
 # Large Zip Bundles (Deploy archives)
